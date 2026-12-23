@@ -1,0 +1,27 @@
+@theme {
+  --color-burgundy: #780b12;
+  --color-velvet: #51080d;
+  --color-cherry: #260609;
+  --color-vanilla: #fff5e6;
+  --color-ivory: #fffbf5;
+  --color-chocolate: #301914;
+  --color-caramel: #c58b52;
+  --color-rose: #d98f91;
+
+  --font-editorial: 'Bodoni Moda Variable', 'Bodoni 72', Didot, serif;
+  --font-poster: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+
+  --text-colossal: clamp(3.4rem, 10.5vw, 11.5rem);
+  --text-display: clamp(2.6rem, 6.6vw, 7rem);
+  --text-title: clamp(1.9rem, 3.6vw, 3.7rem);
+  --text-name: clamp(1.45rem, 2.1vw, 2.2rem);
+  --text-lead: clamp(1.08rem, 1.35vw, 1.4rem);
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root {
+  --gutter: clamp(1.25rem, 4.2vw, 5rem);
+  --section: clamp(5rem, 11vw, 11rem);
+  --nav-h: clamp(4.25rem, 6vw, 5.5rem);
+}

@@ -1,0 +1,49 @@
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
+  html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; background: #1c0406; }
+  html:has(.modal-full[open]) { scrollbar-gutter: auto; }
+  body { margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; color: var(--color-chocolate); background: var(--color-ivory); -webkit-font-smoothing: antialiased; font-optical-sizing: auto; }
+  h1, h2, h3 { font-family: var(--font-editorial); font-weight: 480; line-height: 1.02; letter-spacing: -0.022em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, a, [role='button'], label { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+  ::selection { background: var(--color-burgundy); color: var(--color-vanilla); }
+  img { max-width: 100%; height: auto; }
+}
+@layer components {
+  .wrap { padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.4rem 1.75rem; border-radius: 99px; font-weight: 600; font-size: 1rem; line-height: 1.15; text-align: center; background: var(--btn-bg, var(--color-burgundy)); color: var(--btn-ink, var(--color-vanilla)); transition: transform 0.28s var(--ease-settle), background-color 0.28s, color 0.28s; }
+  .btn:active { transform: scale(0.965); }
+  .btn-cream { --btn-bg: var(--color-vanilla); --btn-ink: var(--color-burgundy); }
+  .btn-line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 45%, transparent); }
+  @media (hover: hover) {
+    .btn:hover { background: color-mix(in srgb, var(--btn-bg, var(--color-burgundy)) 86%, var(--btn-ink, #000)); }
+    .btn-line:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+    .link:hover { text-decoration-thickness: 2px; }
+  }
+  .link { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; font-weight: 550; }
+  .icon-btn { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99px; transition: background-color 0.2s; }
+  .icon-btn:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .mask { display: block; overflow: hidden; padding-block: 0.12em; margin-block: -0.12em; }
+  .mask > * { display: block; }
+  .field { width: 100%; min-height: 3.25rem; padding: 0.75rem 1rem; border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 0.6rem; background: transparent; color: inherit; font: inherit; font-size: 1.0625rem; }
+  .field:focus-visible { outline-offset: 1px; border-radius: 0.6rem; }
+  .field::placeholder { color: inherit; opacity: 0.6; }
+  .skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; }
+  .skip:focus { top: 1rem; }
+
+  /* dialogs: one mechanism, three shapes */
+  .modal { position: fixed; border: 0; padding: 0; margin: auto; max-width: none; max-height: none; color: inherit; background: transparent; overscroll-behavior: contain; opacity: 0; transition: opacity 0.35s, transform 0.5s var(--ease-settle), overlay 0.5s allow-discrete, display 0.5s allow-discrete; }
+  .modal[open] { opacity: 1; transform: none; }
+  @starting-style { .modal[open] { opacity: 0; transform: var(--from, translateY(24px)); } }
+  .modal { transform: var(--from, translateY(24px)); }
+  .modal::backdrop { background: rgb(38 6 9 / 0); transition: background-color 0.4s, overlay 0.5s allow-discrete, display 0.5s allow-discrete; }
+  .modal[open]::backdrop { background: rgb(38 6 9 / 0.66); }
+  @starting-style { .modal[open]::backdrop { background: rgb(38 6 9 / 0); } }
+  .modal-drawer { --from: translateX(100%); inset: 0 0 0 auto; margin: 0; width: min(30rem, 100vw); height: 100dvh; opacity: 1; }
+  .modal-full { --from: none; inset: 0; margin: 0; width: 100vw; height: 100dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
