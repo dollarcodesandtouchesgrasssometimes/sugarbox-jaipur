@@ -12,7 +12,7 @@ export function MessagePreview({ text, open, onClose }: { text: string; open: bo
     <Modal open={open} onClose={onClose} label="WhatsApp message preview" className="wa">
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="text-3xl">Your message is ready</h2>
+          <h2 className="text-title">Your message is ready</h2>
           <button type="button" className="icon-btn -mr-2 -mt-1" onClick={onClose} aria-label="Close preview"><X size={22} aria-hidden /></button>
         </div>
         <p className="mt-2 mb-5">To {business.phone.display}. Nothing is sent until you press send in WhatsApp.</p>
@@ -21,7 +21,7 @@ export function MessagePreview({ text, open, onClose }: { text: string; open: bo
           <a className="btn" href={whatsAppUrl(business.whatsappNumber, text)} target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
           <button type="button" className="btn btn-line" onClick={() => navigator.clipboard.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800) }, () => setCopied(false))}><span aria-live="polite">{copied ? 'Message copied' : 'Copy message'}</span></button>
         </div>
-        {features.demoMode && <p className="mt-4 text-sm opacity-75">Demo note: this is the café’s real number.</p>}
+        {features.demoMode && <p className="mt-4 text-sm">Demo note: this is the café’s real number.</p>}
       </div>
     </Modal>
   )

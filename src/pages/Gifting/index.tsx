@@ -40,15 +40,15 @@ export default function Gifting() {
           <GiftBox open={step > 0} />
           <div className="tag" aria-hidden>
             <span className="tag-hole" />
-            <p className="tag-title">{g.occasion || 'For someone'}</p>
-            <p>{g.message || 'Your message goes here'}</p>
+            <p className="label">{g.occasion || 'For someone'}</p>
+            <p className="accent">{g.message || 'Your message goes here'}</p>
           </div>
         </div>
         <p className="gift-note">Packaging concept by Emerald Media</p>
       </div>
       <form className="concierge-form" onSubmit={next} noValidate>
         <ol className="concierge-steps" aria-label="Progress">{steps.map((s, i) => <li key={s} data-done={i <= step} aria-current={i === step ? 'step' : undefined}><span className="sr-only">{s}</span></li>)}</ol>
-        <h2 ref={title} tabIndex={-1} className="text-title outline-none">{steps[step]}</h2>
+        <h2 ref={title} tabIndex={-1}>{steps[step]}</h2>
         <div className="concierge-fields" key={step}>
           {step === 0 && <>
             <div className="chips" role="group" aria-label="Occasion">{occasions.map((o) => <button key={o} type="button" aria-pressed={g.occasion === o} onClick={() => set({ occasion: g.occasion === o ? '' : o })}>{o}</button>)}</div>
@@ -65,12 +65,12 @@ export default function Gifting() {
             <label><span className="label">Anything else the café should know?</span><textarea className="field" rows={2} maxLength={400} value={g.notes} onChange={(e) => set({ notes: e.target.value })} placeholder="Pickup or delivery area, names, colours" /></label>
           </div>}
         </div>
-        <p role="alert" className="min-h-7 font-semibold text-burgundy">{error}</p>
+        <p role="alert" className="min-h-7 ui text-burgundy">{error}</p>
         <div className="flex items-center justify-between gap-4">
-          {step > 0 ? <button type="button" className="link" onClick={() => move(step - 1)}>Back</button> : <span className="text-sm">Four short questions</span>}
+          {step > 0 ? <button type="button" className="link" onClick={() => move(step - 1)}>Back</button> : <span className="label">Four short questions</span>}
           <button type="submit" className="btn">{step < 3 ? 'Next' : 'See my message'}</button>
         </div>
-        <p className="mt-6 text-sm opacity-80">Your answers stay on this device until you choose to send them on WhatsApp. The café confirms availability and price.</p>
+        <p className="concierge-foot">Your answers stay on this device until you choose to send them on WhatsApp. The café confirms availability and price.</p>
       </form>
       <MessagePreview text={giftMessage({ ...g, date: readable(g.date) }, nameOf)} open={preview} onClose={() => setPreview(false)} />
     </section>

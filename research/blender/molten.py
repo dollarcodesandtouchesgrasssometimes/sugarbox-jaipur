@@ -1,11 +1,11 @@
-"""One chocolate-hazelnut centre per frame, as a single smooth volume. argv: outdir frames"""
+"""One chocolate-hazelnut centre per frame, as a single smooth volume. argv: outdir frames [first step]"""
 import sys,numpy as np
 from sdf import *
 from cookie_pose import sep_at,lift_at
 out,N=sys.argv[1],int(sys.argv[2]); n1=Noise3(48,1); vx=.0135
 R=np.random.default_rng(3); st=[(R.uniform(-.42,.42),R.uniform(.12,.29),R.uniform(-.42,.42),R.uniform(.10,.27),R.uniform(.028,.07),R.uniform(.22,.62)) for _ in range(9)]
 ax,P=grid((-1.3,-.95,-.012),(1.3,.95,.42),vx); X,Y,Z=P; nz=n1(P,3.2)
-for i in range(N):
+for i in range(*(int(x) for x in sys.argv[3:4] or ['0']),N,*(int(x) for x in sys.argv[4:5])):
     s=sep_at(i/(N-1)); d=np.full(X.shape,9.,'f4')
     for g in(-1,1):
         c=(np.sqrt(((X-g*s)/.60)**2+(Y/.62)**2+((Z-.19)/.135)**2)-1+.07*nz)*.13

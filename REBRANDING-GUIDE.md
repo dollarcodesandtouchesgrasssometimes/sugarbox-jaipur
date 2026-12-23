@@ -6,7 +6,7 @@ Copy the folder without `node_modules`, `dist`, `demo-media` and `research`, the
 |---|---|---|
 | 1 | `src/config/brand.ts` | Name, taglines, statement, logo path. `logoUrl: null` gives a typed wordmark |
 | 2 | `src/config/business.ts` | Address, map position, phone, WhatsApp, hours, rating, links |
-| 3 | `src/styles/tokens.css` | Colours and typefaces |
+| 3 | `src/styles/tokens.css` | Colours, type scale, spacing and typeface roles. Font files are listed in `FONTS` in `vite.config.ts` |
 | 4 | `src/data/products.ts`, `src/data/categories.ts` | Menu. Category ids are typed in `src/types` |
 | 5 | `src/data/hero.ts` | Four hero products: word, copy, colours, loose ingredients and their positions |
 | 6 | `src/config/seo.ts` | Titles and descriptions |
@@ -19,7 +19,7 @@ Copy the folder without `node_modules`, `dist`, `demo-media` and `research`, the
 
 These need new work for each client, not just new data:
 
-- **`src/sections/storytelling/InsideCookie.tsx`** plays 36 frames from `public/assets/sequence`. Render a new sequence, or remove the section from `src/pages/Home/index.tsx`.
+- **`src/sections/storytelling/InsideCookie.tsx`** plays 71 frames (`sequenceFrames` in `src/config/animation.ts`) from `public/assets/sequence`. Render a new sequence, or remove the section from `src/pages/Home/index.tsx`.
 - **`src/components/three/CafeWalk.tsx`** shows a model of this café. Never reuse it for another business. Set `enableCafeTour: false` until there is a new one.
 - **`src/components/three/GiftBoxCanvas.tsx`** takes its logo and tagline from `brand.ts`. The box colour is in the component.
 - **Section headings and copy** are in the section files, because they are written for this brand.

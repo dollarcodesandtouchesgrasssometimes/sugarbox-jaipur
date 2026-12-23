@@ -22,6 +22,6 @@ No image generator was available while this demo was built, so nothing in it was
 | 12 | `gift-box` | 3:2, 2400 px | Yes | Rigid deep burgundy gift box, hex 780B12, lid resting open, cream lining, assorted desserts inside, blank lid |
 | 13 | `cafe-mood` | 3:4, 2000 px | No | Do not generate. Use real photographs of the café only |
 | 14 | `social-<n>` | 4:5, 1440 px | No | Do not generate. Use the café's own posts only |
-| 15 | `cookie-open-<frame>` | 7:5, 1400 px, 36 frames | Yes | Already made as a 3D sequence in `public/assets/sequence`. For a photographed version, film one cookie being pulled apart from a locked camera |
+| 15 | `cookie-open-<frame>` | 7:5, 1400 px, 71 frames | Yes | Already made as a 3D sequence in `public/assets/sequence`. For a photographed version, film one cookie being pulled apart from a locked camera |
 
 To use a finished file: put it in `public/assets/products/`, then set `ownImage` or replace the picture for that product (see README, "Change products and prices").

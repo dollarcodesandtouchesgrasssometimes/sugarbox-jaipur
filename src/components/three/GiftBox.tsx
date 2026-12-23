@@ -12,7 +12,7 @@ export function GiftBox({ open, className = '' }: { open: boolean; className?: s
   const { near, visible } = useNear(ref)
   const [live, setLive] = useState(false)
   const [allowed] = useState(() => features.enable3D && hasWebGL() && !prefersReducedMotion())
-  const ready = useCallback(() => setTimeout(() => setLive(true), 120), [])
+  const ready = useCallback(() => setLive(true), [])
   return (
     <div ref={ref} className={`giftbox ${className}`} data-live={live} role="img" aria-label={open ? 'An open burgundy gift box with a cookie, biscuits and strawberries inside' : 'A closed burgundy Sugar Box gift box'}>
       {['closed', 'open'].map((k) => <img key={k} src={`/assets/products/gift-box-${k}.webp`} width={1200} height={1000} loading="lazy" alt="" data-on={(k === 'open') === open} />)}

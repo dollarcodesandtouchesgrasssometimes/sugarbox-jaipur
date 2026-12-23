@@ -15,27 +15,27 @@ export function Logo() {
   return brand.logoUrl ? <span className="logo" style={{ '--logo': `url(${brand.logoUrl})` } as CSSProperties} role="img" aria-label={brand.name} /> : <span className="wordmark">{brand.name}</span>
 }
 
-/** Takes its colours from whichever [data-nav-bg] section sits under it. */
+/** Takes its colours from whichever [data-nav-bg] section crosses the bar. The browser reports crossings, so scrolling measures nothing. */
 function useNavColours(count: number) {
   const { pathname } = useLocation()
   const [scroll, setScroll] = useState({ hidden: false, top: true })
   useEffect(() => {
-    let last = window.scrollY, frame = 0
-    const read = () => {
-      frame = 0
-      const y = window.scrollY
-      for (const s of document.querySelectorAll<HTMLElement>('[data-nav-bg]')) {
-        const r = s.getBoundingClientRect()
-        if (r.top <= 48 && r.bottom > 48) { setUi({ navBg: s.dataset.navBg, navInk: s.dataset.navInk }); break }
-      }
-      if (Math.abs(y - last) > 6 || y < 80) { const down = y > last && y > 160; last = y; setScroll((p) => (p.hidden === down && p.top === y < 40 ? p : { hidden: down, top: y < 40 })) }
+    let last = window.scrollY, frame = 0, line: IntersectionObserver | undefined, under: HTMLElement | undefined
+    const paint = () => { if (under?.dataset.navBg) setUi({ navBg: under.dataset.navBg, navInk: under.dataset.navInk! }) }
+    const observe = () => {
+      line?.disconnect()
+      // a one pixel strip, 48px from the top
+      line = new IntersectionObserver((entries) => { const e = entries.find((x) => x.isIntersecting); if (e) { under = e.target as HTMLElement; paint() } }, { rootMargin: `-48px 0px ${49 - innerHeight}px` })
+      document.querySelectorAll('[data-nav-bg]').forEach((s) => line!.observe(s))
     }
+    const read = () => { frame = 0; const y = window.scrollY; if (Math.abs(y - last) > 6 || y < 80) { const hidden = y > last && y > 160, top = y < 40; last = y; setScroll((p) => (p.hidden === hidden && p.top === top ? p : { hidden, top })) } }
     const on = () => { frame ||= requestAnimationFrame(read) }
-    read()
-    const watch = new MutationObserver(on)
-    watch.observe(document.getElementById('main')!, { subtree: true, attributes: true, attributeFilter: ['data-nav-bg'], childList: true })
-    window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on)
-    return () => { watch.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', on); window.removeEventListener('resize', on) }
+    observe(); read()
+    const colour = new MutationObserver(paint), page = new MutationObserver((m) => { if (m.some((x) => [...x.addedNodes].some((n) => n instanceof Element && (n.matches('[data-nav-bg]') || n.querySelector('[data-nav-bg]'))))) observe() }), main = document.getElementById('main')!
+    colour.observe(main, { subtree: true, attributes: true, attributeFilter: ['data-nav-bg'] })
+    page.observe(main, { childList: true, subtree: true }) // a lazy route or a new menu category has arrived
+    window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', observe)
+    return () => { line?.disconnect(); colour.disconnect(); page.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', on); window.removeEventListener('resize', observe) }
   }, [pathname])
   // adding something brings the bag back into view, so there is somewhere for it to land
   const [seen, setSeen] = useState(count)
@@ -58,12 +58,12 @@ export function Nav() {
         <Link to="/" aria-label={`${brand.name}, home`} className="justify-self-start"><Logo /></Link>
         <nav className="nav-links" aria-label="Main">{links.map(([t, to]) => <Link key={to} to={to} aria-current={current(to)}>{t}</Link>)}</nav>
         <div className="flex items-center gap-1 justify-self-end sm:gap-2">
-          {features.enableSound && <button type="button" className="icon-btn nav-wide" onClick={toggleSound} aria-pressed={sound} aria-label="Sound"><Sound size={20} aria-hidden /></button>}
+          {features.enableSound && <button type="button" className="icon-btn nav-wide" onClick={toggleSound} aria-pressed={sound} aria-label="Sound"><Sound size={18} strokeWidth={1.6} aria-hidden /></button>}
           <button type="button" className="icon-btn relative" data-bag onClick={() => setUi({ cartOpen: true })} aria-label={`Your Sugar Box, ${count} ${count === 1 ? 'item' : 'items'}`}>
-            <ShoppingBag size={21} aria-hidden />{count > 0 && <span className="bag-count" aria-hidden>{count}</span>}
+            <ShoppingBag size={19} strokeWidth={1.6} aria-hidden />{count > 0 && <span className="bag-count" aria-hidden>{count}</span>}
           </button>
           <Link to="/menu" className="btn nav-wide ml-2">Order Now</Link>
-          <button type="button" className="icon-btn nav-burger -mr-2" onClick={() => setUi({ navOpen: true })} aria-label="Open menu" aria-expanded={navOpen}><Menu size={24} aria-hidden /></button>
+          <button type="button" className="icon-btn nav-burger -mr-2" onClick={() => setUi({ navOpen: true })} aria-label="Open menu" aria-expanded={navOpen}><Menu size={22} strokeWidth={1.6} aria-hidden /></button>
         </div>
       </header>
       <Modal open={navOpen} onClose={closeNav} label="Menu" className="modal-drawer !w-full">

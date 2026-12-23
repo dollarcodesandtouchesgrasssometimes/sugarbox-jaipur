@@ -44,3 +44,12 @@ Sizes are in `ASSETS-NEEDED.md`.
 - [ ] Hosting account in the client's name (Cloudflare Pages or Vercel)
 - [ ] A short privacy note, reviewed by the owner. The site stores the bag and sound choice on the visitor's device and loads a Google map in the Visit section
 - [ ] Follow "Go live" in `README.md`
+
+## Typefaces
+
+- [ ] Web licence for Larken Medium and Medium Italic, covering the live domain
+- [ ] Web licence for New Spirit SemiBold and Bold. The files supplied are desktop fonts, so a web version or an Adobe Fonts embed may be needed
+- [ ] Gelica, if it is still wanted for the short accents. Larken Italic stands in for it now
+- [ ] Satoshi Medium, if medium-weight reading text is wanted
+
+Once a licence is confirmed, move the font file from `demo-media/fonts` to `public/assets/fonts` and the live build includes it.

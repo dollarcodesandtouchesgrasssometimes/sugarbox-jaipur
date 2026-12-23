@@ -9,9 +9,9 @@ export function Feed() {
   if (!gallery.length) return null
   return (
     <section className="feed" data-nav-bg="#260609" data-nav-ink="#fff5e6">
-      <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-        <h2 className="text-display">Fresh from<br />the feed.</h2>
-        <a className="link text-lead" href={business.links.instagram} target="_blank" rel="noopener noreferrer">Follow @thesugarbox64</a>
+      <div className="wrap feed-head">
+        <h2>Fresh from the feed.</h2>
+        <a className="link" href={business.links.instagram} target="_blank" rel="noopener noreferrer">Follow @thesugarbox64</a>
       </div>
       <ul className="feed-row" tabIndex={0} aria-label="Photos from Instagram, scroll sideways">
         {gallery.map((g, i) => (

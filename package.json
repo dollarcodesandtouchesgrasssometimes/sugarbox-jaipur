@@ -13,9 +13,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.3.1",
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource/bebas-neue": "^5.3.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",

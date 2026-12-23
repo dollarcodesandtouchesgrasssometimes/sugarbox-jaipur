@@ -10,19 +10,18 @@ const small = listing('photo:tub-menu', 'A dessert tub held in front of the Suga
 export function Story() {
   const ref = useRef<HTMLElement>(null)
   useGsap(ref, () => {
-    gsap.fromTo('[data-lead] img', { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-lead]', start: 'top bottom', end: 'bottom 40%', scrub: 0.5 } })
-    gsap.fromTo('[data-small]', { y: 70 }, { y: -50, ease: 'none', scrollTrigger: { trigger: '[data-small]', start: 'top bottom', end: 'bottom top', scrub: 0.5 } })
+    gsap.fromTo('[data-lead] img', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-lead]', start: 'top bottom', end: 'bottom 40%', scrub: 0.5 } })
   })
   return (
-    <section ref={ref} id="our-story" className="story" data-nav-bg="#fffbf5" data-nav-ink="#51080d">
-      <figure className="story-lead" data-lead data-plain={lead.origin === 'concept'}><Pic picture={lead} sizes="(max-width: 767px) 100vw, 50vw" /></figure>
-      <h2 className="story-title">A little happiness in every box.</h2>
+    <section ref={ref} id="our-story" className="story wrap grid-frame" data-nav-bg="#fffbf5" data-nav-ink="#51080d">
+      <figure className="story-lead" data-lead data-plain={lead.origin === 'concept'}><Pic picture={lead} sizes="(max-width: 767px) 100vw, 44vw" /></figure>
       <div className="story-text">
+        <h2>A little happiness in every box.</h2>
         <p>The Sugar Box is a 100% eggless bakehouse and café in the heart of Jaipur. From loaded brownies and creamy baked cheesecakes to Nutella-filled cookies and refreshing beverages, we’re here for every kind of sweet craving.</p>
         <p>Whether you’re treating yourself, surprising someone special or celebrating a little milestone, there’s always something delicious waiting for you.</p>
-        <p className="story-sign">{brand.secondaryTagline}</p>
+        <p className="accent">{brand.secondaryTagline}</p>
       </div>
-      {small && <figure className="story-small" data-small><Pic picture={small} sizes="(max-width: 767px) 80vw, 32vw" /></figure>}
+      {small && <figure className="story-small"><Pic picture={small} sizes="(max-width: 767px) 62vw, 24vw" /></figure>}
     </section>
   )
 }

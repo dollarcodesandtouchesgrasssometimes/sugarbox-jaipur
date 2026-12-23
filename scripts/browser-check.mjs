@@ -31,7 +31,19 @@ const jobs = [
     await p.getByRole('button', { name: 'Previous dessert' }).click(); assert.match(await name(p), /Strawberry/)
     for (let i = 0; i < 25; i++) await p.locator('.hero-picker button').nth(i % 4).click({ delay: 0 })
     assert.match(await name(p), /Lava/); await p.waitForTimeout(1500)
-    const shown = await p.evaluate(() => ['product', 'word', 'info', 'glow'].map((k) => [...document.querySelectorAll(`.hero [data-${k}]`)].filter((e) => getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).opacity === '1').map((e) => e.dataset.slide).join())); assert.deepEqual(shown, ['0', '0', '0', '0'])
+    const shown = () => p.evaluate(() => ['product', 'word', 'info', 'back'].map((k) => [...document.querySelectorAll(`.hero [data-${k}]`)].flatMap((e, i) => { const c = getComputedStyle(e); return c.visibility !== 'hidden' && Number(c.opacity) > 0.01 ? [`${i}:${Number(c.opacity).toFixed(2)}`] : [] }).join())); assert.deepEqual(await shown(), Array(4).fill('0:1.00'))
+    // interrupt a switch over and over: nothing may jump, and the background layers must always add up to one
+    const worst = await p.evaluate(async () => {
+      const q = (s) => [...document.querySelectorAll(s)], next = document.querySelector('[aria-label="Next dessert"]'), back = document.querySelector('[aria-label="Previous dessert"]'), read = () => q('.hero [data-product]').map((e) => ({ x: new DOMMatrix(getComputedStyle(e).transform).e / e.offsetWidth, o: Number(getComputedStyle(e).opacity) }))
+      let last = read(), t = performance.now(), jump = 0, light = 0
+      for (let f = 0; f < 150; f++) {
+        const now = await new Promise(requestAnimationFrame), was = last, slow = Math.max(1, (now - t) / 17); t = now; last = read()
+        last.forEach((a, i) => { if (Math.min(a.o, was[i].o) > 0.05) jump = Math.max(jump, Math.abs(a.x - was[i].x) / slow) })
+        light = Math.max(light, Math.abs(1 - q('.hero [data-back]').reduce((n, e) => n + Number(getComputedStyle(e).opacity), 0)))
+        if (f % 11 === 0) (f % 33 ? next : back).click()
+      }
+      return { jump, light }
+    }); assert.ok(worst.jump < 0.12 && worst.light < 0.02, JSON.stringify(worst)); await p.waitForTimeout(1300); assert.equal(new Set(await shown()).size, 1)
     const y = await p.evaluate(() => scrollY); await p.mouse.move(600, 400); await p.mouse.wheel(0, 500); await p.waitForFunction((y) => scrollY > y + 300, y)
   }],
   ['hero: swipe on a phone', phone, async (p, c) => {
@@ -76,17 +88,17 @@ const jobs = [
     if (await p.locator('.feed').count()) { await p.locator('.feed-row button').first().click(); const l = p.getByRole('dialog', { name: 'Photo' }); await l.getByRole('button', { name: 'Next photo' }).click(); assert.match(await l.getByRole('link').getAttribute('href'), /instagram\.com/); await p.keyboard.press('Escape'); assert.equal(await p.locator('dialog[open]').count(), 0) }
   }],
   ['reduced motion', { reducedMotion: 'reduce' }, async (p) => {
-    await p.goto(base + '/'); await p.locator('.hero-picker button').nth(1).click(); await p.waitForTimeout(100); assert.equal(await p.locator('.hero-word > span').nth(1).evaluate((e) => getComputedStyle(e).visibility), 'visible'); assert.equal(await p.locator('.hero canvas').count(), 0)
+    await p.goto(base + '/'); await p.locator('.hero-picker button').nth(1).click(); await p.waitForTimeout(100); assert.equal(await p.locator('.hero-word > span').nth(1).evaluate((e) => getComputedStyle(e).visibility + getComputedStyle(e).opacity), 'visible1'); assert.equal(await p.locator('.hero canvas').count(), 0)
     await p.locator('.inside').scrollIntoViewIfNeeded(); await p.waitForFunction(() => { const c = document.querySelector('.inside canvas'); return c.getContext('2d').getImageData(500, 360, 1, 1).data[3] > 0 })
   }],
   ['no WebGL', {}, async (p) => {
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a) } })
-    await p.goto(base + '/'); await p.waitForTimeout(2500); assert.equal(await p.locator('.hero').getAttribute('data-live'), 'false'); assert.ok(await p.locator('.hero-product[data-slide="0"] img').isVisible()); assert.equal(await p.getByRole('button', { name: 'Walk through in 3D' }).count(), 0)
+    await p.goto(base + '/'); await p.waitForTimeout(2500); assert.equal(await p.evaluate(() => [...document.fonts].filter((f) => f.status === 'error').length), 0); assert.equal(await p.locator('.hero').getAttribute('data-live'), 'false'); assert.ok(await p.locator('.hero-product').first().locator('img').isVisible()); assert.equal(await p.getByRole('button', { name: 'Walk through in 3D' }).count(), 0)
     await p.goto(base + '/gifting'); await p.locator('.giftbox img[data-on=true]').waitFor()
   }],
-  ...[[360, 800], [390, 844], [430, 932], [768, 1024], [1024, 768], [1366, 768], [1440, 900], [1920, 1080]].map(([w, h]) => [`${w} x ${h}: no sideways overflow, hero fits`, { viewport: { width: w, height: h }, isMobile: w < 800, hasTouch: w < 800 }, async (p) => {
+  ...[[360, 800], [390, 844], [430, 932], [768, 1024], [1024, 768], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440]].map(([w, h]) => [`${w} x ${h}: no sideways overflow, hero fits`, { viewport: { width: w, height: h }, isMobile: w < 800, hasTouch: w < 800 }, async (p) => {
     for (const r of ['/', '/menu', '/gifting']) { await p.goto(base + r); await p.waitForTimeout(500); const wide = await p.evaluate(() => { const d = document.documentElement; return d.scrollWidth - d.clientWidth }); assert.ok(wide <= 0, `${r} is ${wide}px too wide`)
-      if (r === '/') { const o = await p.evaluate(() => { const R = (s) => document.querySelector(s).getBoundingClientRect(), a = R('.hero-info [data-slide="0"] .btn'), t = R('.hero-info [data-slide="2"]'), k = R('.hero-picker'); return { button: a.bottom <= innerHeight, top: t.top >= 60, clear: a.right < k.left || a.bottom <= k.top } }); assert.deepEqual(o, { button: true, top: true, clear: true }) } }
+      if (r === '/') { const o = await p.evaluate(() => { const R = (s) => document.querySelector(s).getBoundingClientRect(), all = [...document.querySelectorAll('.hero-info > div')].map((e) => e.getBoundingClientRect()), a = R('.hero-info .btn'), k = R('.hero-picker'), n = R('.nav'), words = [...document.querySelectorAll('.hero-word > span')].map((e) => e.getBoundingClientRect()); return { button: a.bottom <= innerHeight, top: all.every((t) => t.top >= n.bottom), clear: all.every((t) => t.bottom <= k.top + 1 || t.right < k.left), words: words.every((w) => w.left >= 0 && w.right <= innerWidth) } }); assert.deepEqual(o, { button: true, top: true, clear: true, words: true }) } }
   }]),
 ]
 // three at a time keeps the graphics card responsive

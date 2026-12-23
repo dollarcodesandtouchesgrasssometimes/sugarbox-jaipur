@@ -112,7 +112,7 @@ Untouched originals are in `research/originals/`.
 | `research/renders/ing-strawberry_half.png` | Our Blender render | 480 × 480 | Hero still, loose ingredient | High | Trimmed, resized | Ours |
 | `research/renders/ing-wafer.png` | Our Blender render | 480 × 480 | Hero still, loose ingredient | High | Trimmed, resized | Ours |
 | `research/renders/lava-cookie.png` | Our Blender render | 1500 × 1100 | Hero still, production menu picture | High | Trimmed, resized | Ours |
-| `public/assets/sequence/00…35.webp` | Our Blender animation | 1000 × 720 | It's what's inside that counts | High | 36 frames, compressed | Ours |
+| `public/assets/sequence/00…70.webp`, `small/` | Our Blender animation | 1000 × 720, phones 800 × 576 | It's what's inside that counts | High | 71 frames, compressed | Ours |
 | `models/biscuit.glb` | Our 3D model | 127 KB | Hero or gift box ingredient | High | Lighting baked, compressed | Ours |
 | `models/biscuit_half.glb` | Our 3D model | 98 KB | Hero or gift box ingredient | High | Lighting baked, compressed | Ours |
 | `models/cafe.glb` | Our 3D model | 899 KB | Café walkthrough | Interpretation of public photos | Lighting baked, compressed | Ours, but show the owner first: it depicts the business |

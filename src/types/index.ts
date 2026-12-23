@@ -32,7 +32,7 @@ export interface Product {
   backgroundColour: string
 }
 
-export interface Category { id: CategoryId; name: string; line: string; heroSlug: string; background: string; ink: string; word: string }
+export interface Category { id: CategoryId; name: string; line: string; heroSlug: string; background: string; ink: string }
 
 export interface GalleryItem { id: string; type: 'image' | 'video'; picture: Picture; videoUrl?: string; href: string; caption: string }
 

@@ -11,5 +11,8 @@ export function hasWebGL(): boolean {
   }
   return webgl
 }
-/** Phones with little memory or few cores get fewer pixels and no shadows. */
-export const isLowPower = () => (navigator.hardwareConcurrency ?? 8) <= 4 || ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 3
+export const deviceClass = () => ({ cores: navigator.hardwareConcurrency ?? 8, memory: (navigator as { deviceMemory?: number }).deviceMemory ?? 8, phone: window.matchMedia('(pointer: coarse)').matches })
+/** Phones with little memory or few cores skip shadows and get smaller textures. */
+export const isLowPower = () => { const d = deviceClass(); return d.cores <= 4 || d.memory <= 3 }
+/** Something opaque is covering the page, so scenes underneath can rest. */
+export const isCovered = () => !!document.querySelector('dialog[open]')

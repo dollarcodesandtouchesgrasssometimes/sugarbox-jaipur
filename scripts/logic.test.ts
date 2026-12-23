@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { nearest } from '../src/utils/frames.ts'
+import { nextRatio, startRatio } from '../src/utils/quality.ts'
 import { parseCart, withQuantity } from '../src/services/cart.ts'
 import { clock, openState } from '../src/utils/hours.ts'
 import { choosePrice } from '../src/utils/choosePrice.ts'
@@ -44,4 +46,12 @@ test('opening hours follow Jaipur time', () => {
 test('delivery prices never reach production', () => {
   const p = { referencePrice: 299, approvedPrice: null }, f = { showReferencePrices: true, showApprovedPrices: true }
   assert.equal(choosePrice(p, { ...f, demoMode: false }), null); assert.deepEqual(choosePrice(p, { ...f, demoMode: true }), { amount: 299, indicative: true }); assert.deepEqual(choosePrice({ ...p, approvedPrice: 280 }, { ...f, demoMode: false }), { amount: 280, indicative: false })
+})
+
+test('3D scenes start sensibly for the device and only ever step down', () => {
+  assert.equal(startRatio(2, { cores: 16, memory: 8, phone: false }), 1.5); assert.equal(startRatio(3, { cores: 8, memory: 8, phone: true }), 1.25); assert.equal(startRatio(2, { cores: 4, memory: 8, phone: false }), 1); assert.equal(startRatio(1, { cores: 16, memory: 8, phone: false }), 1)
+  assert.equal(nextRatio(1.5, 9), 1.5); assert.equal(nextRatio(1.5, 30), 1.25); assert.equal(nextRatio(0.8, 60), 0.8)
+})
+test('the cookie sequence shows the closest frame that has arrived', () => {
+  assert.equal(nearest([], 5), -1); assert.equal(nearest([0, 10, 20], 13), 10); assert.equal(nearest([0, 10, 20], 16), 20)
 })

@@ -14,6 +14,8 @@ npm run preview
 
 Then open **http://localhost:4183**. While editing, use `npm run dev` and http://localhost:5183 instead. On a new computer, install Node 22 or newer and run `npm install` first.
 
+This is version 2. Version 1 is saved in the project's own git history as the tag `v1`. To look at it, run `git switch --detach v1`, then `npm install` and `npm run build`. To come back, run `git switch main` and `npm install`.
+
 ## 2. Where things are
 
 | Folder | Contents |
@@ -43,7 +45,7 @@ Built with Vite, React, TypeScript, Tailwind CSS 4, React Router, GSAP with Scro
 | Hero cookie and all loose ingredients | Real-time 3D, modelled and baked for this project |
 | Gift box and its contents | Real-time 3D, concept packaging |
 | Café walkthrough | Real-time 3D, **our interpretation of public photos** |
-| Opening cookie | 36 rendered frames of our own 3D cookie, played by scrolling |
+| Opening cookie | 71 rendered frames of our own 3D cookie, played by scrolling |
 | Other three hero desserts, all menu items | Photographs from the café's listings, cut out |
 | Entrance, room, story and feed | Photographs from Google and Instagram |
 
@@ -61,7 +63,18 @@ Edit `src/data/products.ts`. One entry per item: name, description, prices, `ava
 
 - Name, taglines, logo: `src/config/brand.ts`
 - Address, hours, phone, links, rating: `src/config/business.ts`
-- Colours and typefaces: `src/styles/tokens.css`
+- Colours, type scale and spacing: `src/styles/tokens.css`
+- Typefaces: roles in `tokens.css`, files in the `FONTS` list in `vite.config.ts`
+
+| Role | Typeface | Status |
+|---|---|---|
+| Hero words, statements, categories | New Spirit SemiBold, Bold | Demo only until a web licence is confirmed |
+| Headings, product names | Larken Medium, Medium Italic | Demo only until a web licence is confirmed |
+| Buttons, prices, labels, forms | Hanken Grotesk 500 to 700 | Open licence |
+| Reading text | Satoshi Regular | Fontshare licence. Medium was not supplied |
+| Short accents | Gelica | **Not supplied.** Larken Medium Italic stands in. Put Gelica first in `--font-accent` when it arrives |
+
+The production build leaves out the two unconfirmed typefaces and uses Georgia instead, with a warning. Once licensed, move the file from `demo-media/fonts` to `public/assets/fonts`. The supplied Hanken Grotesk, Larken and Satoshi files have no ₹ sign, so the visitor's system font draws it.
 
 ## 7. Turn features on or off
 
@@ -88,14 +101,32 @@ Edit `src/data/products.ts`. One entry per item: name, description, prices, `ava
 
 **Do not upload the demo build to a public address.** It contains photographs the business has not approved.
 
-## 9. Test results, 23 December 2026
+## 9. Test results, version 2, 23 December 2026
 
-- **Builds:** the demo build and the production build both finish without errors. The production build contained none of the business's photographs, showed no delivery prices and had no missing files. TypeScript and lint are clean.
-- **Logic tests:** 7 of 7 pass (`npm test`).
-- **Browser tests:** 18 of 18 pass on the built demo (`node scripts/browser-check.mjs http://localhost:4183`). They cover navigation, hero switching and rapid taps, swipe, keyboard, search, filters, bag, saved bag, message text, gifting, links, map, sound, gallery, reduced motion, no 3D, and console errors.
-- **Screen sizes:** 360 × 800, 390 × 844, 430 × 932, 768 × 1024, 1024 × 768, 1366 × 768, 1440 × 900 and 1920 × 1080. No sideways overflow on any page, and the order button is on the first screen at every size.
-- **Speed on this computer:** main picture visible after about 0.7 s on a simulated slow phone and 1.1 s on desktop. Layout movement was 0.001 on phone and 0.07 on desktop (under 0.1 is good).
-- **Not tested:** real phones, Safari, Firefox and screen readers. All tests ran in Chrome on this computer, with phone sizes simulated. No WhatsApp message was sent.
+- **Builds:** the demo and production builds both finish without errors. TypeScript and lint are clean.
+- **Logic tests:** 9 of 9 pass (`npm test`).
+- **Browser tests:** 19 of 19 pass on the built demo (`node scripts/browser-check.mjs http://localhost:4183`). New in version 2: interrupting a hero switch every few frames must never make a dessert jump.
+- **Screen sizes:** 360 × 800, 390 × 844, 430 × 932, 768 × 1024, 1024 × 768, 1366 × 768, 1440 × 900, 1920 × 1080 and 2560 × 1440.
+- **Not tested:** real phones, Safari, Firefox and screen readers. No WhatsApp message was sent.
+
+### Performance, version 1 to version 2
+
+Production builds on this computer, in Chrome, at 1440 × 900 and 1.5× sharpness on a 120 Hz screen. "Slowed" means the processor was held to a sixth of its speed.
+
+| Scene | Measure | Version 1 | Version 2 |
+|---|---|---|---|
+| Hero at rest | 3D frames drawn per second | 120 | 0 |
+| Gift box at rest | 3D frames drawn per second | 120 | 0 |
+| Café, camera still | 3D frames drawn per second | 120 | 0 |
+| Opening the gift box | Longest freeze | 351 ms | 9 ms |
+| Opening the gift box, slowed | Frames per second, longest freeze | 53, 526 ms | 119, 17 ms |
+| Switching desserts, slowed | Frames per second, dropped frames | 65, 11.6% | 96, 2.5% |
+| Rapid switching, slowed | Frames per second, dropped frames | 47, 33.6% | 54, 20.8% |
+| Opening cookie, slowed | Frames per second, longest freeze | 80, 92 ms | 112, 25 ms |
+| Scrolling the homepage | Frames per second, longest freeze | 107, 92 ms | 112, 100 ms |
+| Scrolling the homepage, slowed | Frames per second, longest freeze | 58, 776 ms | 67, 517 ms |
+
+Two things did not improve. The longest freeze while scrolling at full speed is about the same, because the gift box is prepared just before it comes into view. Graphics memory is a little higher on desktop (hero 56 to 76 MB, gift box 127 to 147 MB, café 165 to 180 MB). Phones and modest computers get café pictures at half the width.
 
 ## 10. Not verified
 
