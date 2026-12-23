@@ -1,6 +1,6 @@
 """Renders the opening sequence. argv: cookie.npz moltendir outdir N frames(a:b:step) samples width"""
 import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from common import *; from cookie_pose import *
-npz,md,out,N,fr,sm,w=sys.argv[sys.argv.index('--')+1:]; N=int(N); w=int(w); D=np.load(npz); reset(int(sm),(w,int(w*.72))); studio(); dm,cm=dough_mat(),choc_mat(); nm=choc_mat('Nutella','#3a170b',.15)
+npz,md,out,N,fr,sm,w=sys.argv[sys.argv.index('--')+1:]; N=int(N); w=int(w); D=np.load(npz); reset(int(sm),(w,int(w*.72))); studio(); dm,cm=dough_mat(),choc_mat(c='#3d1b0f'); nm=choc_mat('Nutella','#3a170b',.15)
 root=bpy.data.objects.new('root',None); bpy.context.collection.objects.link(root); H=[]
 for h,s in(('L',-1),('R',1)):
     for p,m in(('dough',dm),('choc',cm)): o=obj(p+h,D[p+h+'_v'],D[p+h+'_f'],D[p+h+'_a'] if p=='dough' else None,m); o.parent=root; H.append((o,s))

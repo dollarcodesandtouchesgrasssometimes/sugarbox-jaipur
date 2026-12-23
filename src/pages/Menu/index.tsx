@@ -2,7 +2,7 @@ import { Search, X } from 'lucide-react'
 import { useRef, useState, type CSSProperties } from 'react'
 import { useSearchParams } from 'react-router'
 import { AddButton } from '@/components/product/AddButton'
-import { Pic } from '@/components/ui/Pic'
+import { Tile } from '@/components/product/Tile'
 import { Stepper } from '@/components/ui/Stepper'
 import { categories } from '@/data/categories'
 import { products } from '@/data/products'
@@ -52,7 +52,7 @@ export default function Menu() {
             <section key={c.id} className="menu-stage wrap grid-frame" data-nav-bg={c.background} data-nav-ink={c.ink} style={{ background: c.background, color: c.ink } as CSSProperties} aria-labelledby={`cat-${c.id}`}>
               <h2 id={`cat-${c.id}`} className="menu-word">{c.name}</h2>
               <p className="menu-line">{c.line}</p>
-              <ul className="menu-grid" data-count={items.length}>{items.map((p, i) => <Item key={p.slug} product={p} lead={items.length === 2 || (i === 0 && items.length !== 4)} dark={c.ink === '#fff5e6'} />)}</ul>
+              <ul className="menu-grid">{items.map((p) => <Item key={p.slug} product={p} dark={c.ink === '#fff5e6'} />)}</ul>
             </section>
           )
         })}
@@ -68,24 +68,19 @@ export default function Menu() {
   )
 }
 
-function Item({ product: p, lead, dark }: { product: Product; lead?: boolean; dark?: boolean }) {
+function Item({ product: p, dark }: { product: Product; dark?: boolean }) {
   const { open } = useProductParam()
   const quantity = useCart().lines.find((l) => l.slug === p.slug)?.quantity ?? 0
   const action = useRef<HTMLDivElement>(null)
   const price = priceOf(p)
   return (
-    <li className="item" data-product data-lead={lead}>
-      <button type="button" className="item-picture" onClick={() => open(p.slug)} aria-label={`More about ${p.name}`}>
-        {p.image ? <Pic picture={p.image} sizes={lead ? '(max-width: 767px) 92vw, 48vw' : '(max-width: 767px) 46vw, 28vw'} alt="" /> : <span className="item-word">{p.name}</span>}
-      </button>
-      <div className="item-text">
-        <h3>{p.name}</h3>
-        <p className="item-line">{p.description}</p>
-        {(p.featured || p.seasonal) && <p className="item-flag label">{p.featured ? 'A favourite' : 'While strawberries last'}</p>}
-        <div className="item-buy" ref={action} onClick={() => requestAnimationFrame(() => { if (action.current && !action.current.contains(document.activeElement)) action.current.querySelector<HTMLElement>('button:last-of-type')?.focus({ preventScroll: true }) })}>
+    <li className="item" data-product>
+      <button type="button" className="tile-button" onClick={() => open(p.slug)} aria-label={`More about ${p.name}`}><Tile product={p} sizes="(max-width: 767px) 44vw, (max-width: 1023px) 42vw, 20vw" /></button>
+      <h3>{p.name}</h3>
+      <div className="item-line"><p>{p.description}</p>{(p.featured || p.seasonal) && <p className="label">{p.featured ? 'A favourite' : 'While strawberries last'}</p>}</div>
+      <div className="item-buy" ref={action} onClick={() => requestAnimationFrame(() => { if (action.current && !action.current.contains(document.activeElement)) action.current.querySelector<HTMLElement>('button:last-of-type')?.focus({ preventScroll: true }) })}>
           <span className="price">{priceLabel(price)}</span>
           {quantity > 0 ? <Stepper value={quantity} onChange={(n) => cart.setQuantity(p.slug, n)} label={p.name} /> : <AddButton product={p} label="Add" className={dark ? 'btn-cream' : ''} />}
-        </div>
       </div>
     </li>
   )

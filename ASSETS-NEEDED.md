@@ -11,11 +11,9 @@ The demo is visually complete, but most food and café pictures in it belong to 
 | 5 | Nutella Strawberry Brownie | Hero, menu | 1:1, 2000 px | Yes | Delivery listing photo, cut out | Needed |
 | 6 | The other 15 menu items | Menu, cart, gifting | 4:3 or 1:1, 1600 px | Yes | Delivery listing photos, cut out | Needed |
 | 7 | Shopfront at night | Inside the Sugar Box | 3:4, 2400 px high | No | Google profile photo, one bystander's face softened | Approval, or a new photo with no customers |
-| 8 | Mirror wall and counter | Inside the Sugar Box, Our Story | 3:4, 2400 px high | No | Google profile photos | Approval or new photos |
-| 9 | Eight to twelve feed pictures | Fresh from the feed | 9:16 or 4:5, 1080 px wide | No | Instagram previews, only 360 px wide | Originals needed |
-| 10 | One or two short vertical videos | Fresh from the feed | 9:16, 1080 px, under 10 s, no music | No | None collected | Optional |
-| 11 | Packaging: box, bag, tub, sleeve | Gifting | 3:2, 2000 px | Preferably | Our own 3D concept box | Real packaging photo or approval of the concept |
-| 12 | Three to six customer reviews | Customer love | Text, link, permission | n/a | None shown | Optional |
+| 8 | Mirror wall and counter | Inside the Sugar Box | 3:4, 2400 px high | No | Google profile photos | Approval or new photos |
+| 9 | Packaging: box, bag, tub, sleeve | Gifting | 3:2, 2000 px | Preferably | Our own 3D concept box | Real packaging photo or approval of the concept |
+| 10 | Three to six customer reviews | Customer love | Text, link, permission | n/a | None shown | Optional |
 
 Send photographs as the original camera files. For cutouts, a plain background and soft light from the left match the rest of the site.
 

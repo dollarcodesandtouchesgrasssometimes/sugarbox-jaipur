@@ -6,7 +6,7 @@ import { listing, own } from './pictures'
   referencePrice: read from Zomato on 23 December 2026 (Iced Latte from Swiggy); demo only.
   approvedPrice: fill in once the owner confirms a direct-order price.
 */
-type Entry = Omit<Product, 'id' | 'displayOrder' | 'image' | 'gallery'> & { alt: string; ownImage?: string }
+type Entry = Omit<Product, 'id' | 'displayOrder' | 'image' | 'tile' | 'gallery'> & { alt: string; ownImage?: string }
 
 const entries: Entry[] = [
   { slug: 'kinder-triple-chocolate-brownie', name: 'Kinder Triple Chocolate Brownie', category: 'brownies', referencePrice: 299, approvedPrice: null,
@@ -43,7 +43,7 @@ const entries: Entry[] = [
     description: 'Creamy cheesecake, Nutella, and as many strawberries as the slice can hold.',
     alt: 'Cheesecake slice piled with chopped strawberries in a blue gingham tray', modelUrl: null, featured: false, available: true, seasonal: true, accentColour: '#7db6d6', backgroundColour: '#d98f91' },
   { slug: 'nutella-cookie-lava-bomb', name: 'Nutella Cookie Lava Bomb', category: 'cookies', referencePrice: 349, approvedPrice: null,
-    description: 'A giant warm cookie filled with Nutella. Comes with chocolate sauce to pour and vanilla ice cream.',
+    description: 'A giant warm cookie filled with Nutella, with chocolate sauce and vanilla ice cream.',
     alt: 'Large chocolate chip cookie on a black plate with melted chocolate', modelUrl: '/assets/models/cookie.glb', featured: true, available: true, seasonal: false, accentColour: '#c58b52', backgroundColour: '#780b12', ownImage: 'lava-cookie' },
   { slug: 'nutella-cookie-tin', name: 'Nutella Cookie Tin', category: 'cookies', referencePrice: 299, approvedPrice: null,
     description: 'Soft cookie baked in a gold tin, with Nutella tucked right through it.',
@@ -72,7 +72,7 @@ export const products: Product[] = entries.map(({ alt, ownImage, ...p }, i) => {
   const cutout = listing(`cut:${p.slug}`, alt)
   const scene = listing(`scene:${p.slug}`, alt)
   const image = cutout ?? (ownImage ? own(ownImage, alt) : null)
-  return { ...p, id: p.slug, displayOrder: i, image, gallery: [image, scene].filter((x) => x !== null) }
+  return { ...p, id: p.slug, displayOrder: i, image, tile: listing(`tile:${p.slug}`, alt) ?? (ownImage ? own(`tile-${ownImage}`, alt) : null), gallery: [image, scene].filter((x) => x !== null) }
 })
 
 export const productBySlug = new Map(products.map((p) => [p.slug, p]))

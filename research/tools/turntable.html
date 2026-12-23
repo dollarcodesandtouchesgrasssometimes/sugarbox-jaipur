@@ -1,0 +1,21 @@
+<!doctype html><title>Model turntable</title><style>body{margin:0;background:#5a0b12}</style>
+<!-- npm run dev, then /research/tools/turntable.html?model=cookie&see=0 . see=1 draws it see-through, as version 2 did. -->
+<script type="module">
+import * as T from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+const q = new URLSearchParams(location.search), W = +(q.get('w') ?? 480), C = +(q.get('cols') ?? 5), R = +(q.get('rows') ?? 3)
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W * C, W * 0.75 * R); r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1.1; r.setClearColor('#5a0b12'); r.setScissorTest(true); document.body.append(r.domElement)
+const scene = new T.Scene(), env = new T.Scene(); env.background = new T.Color('#4a2a20')
+for (const [c, i, p, s] of [['#fff1df', 5, [-4, 5, 3], [5, 3]], ['#ffc7a0', 3.2, [5, 2, -2], [2, 5]], ['#ffd0a0', 0.9, [0, 0, 7], [8, 4]]]) { const m = new T.Mesh(new T.PlaneGeometry(), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(...p); m.scale.set(...s, 1); m.lookAt(0, 0, 0); env.add(m) }
+scene.environment = new T.PMREMGenerator(r).fromScene(env, 0, 0.1, 100).texture
+for (const [c, i, p] of [['#ffeeda', 2.1, [-4, 6, 5]], ['#ffb48c', 1.5, [5, 3, -3]]]) { const l = new T.DirectionalLight(c, i); l.position.set(...p); scene.add(l) }
+new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(q.get('src') ?? `/public/assets/models/${q.get('model') ?? 'cookie'}.glb`, ({ scene: g }) => {
+  const box = new T.Box3().setFromObject(g), s = box.getSize(new T.Vector3()), gain = +(q.get('gain') ?? 1.15); g.position.copy(box.getCenter(new T.Vector3()).negate())
+  g.traverse((o) => { const m = o.material; if (!m) return; if (m.emissiveMap) { m.toneMapped = false; m.envMapIntensity = 0.85; m.emissiveIntensity = gain } else m.envMapIntensity = 0.8; m.transparent = q.get('see') === '1' })
+  const spin = new T.Group(), tilt = new T.Group(); spin.add(g); tilt.add(spin); tilt.scale.setScalar(1 / Math.max(s.x, s.y, s.z)); scene.add(tilt)
+  const cam = new T.PerspectiveCamera(20, 480 / 360, 0.1, 50); cam.position.z = 3.1
+  for (let i = 0; i < C * R; i++) { const row = Math.floor(i / C), x = i % C; tilt.rotation.x = [0.53, 0.15, -0.9, 1.35][row]; spin.rotation.y = -0.5 + (x / C) * Math.PI * 2; r.setViewport(x * W, (R - 1 - row) * W * 0.75, W, W * 0.75); r.setScissor(x * W, (R - 1 - row) * W * 0.75, W, W * 0.75); r.render(scene, cam) }
+  document.title = 'ready'
+})
+</script>

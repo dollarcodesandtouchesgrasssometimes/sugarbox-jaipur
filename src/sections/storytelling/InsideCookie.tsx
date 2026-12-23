@@ -29,7 +29,7 @@ export function InsideCookie() {
   useGsap(ref, () => {
     let snapped = false
     const at = { f: 0 }
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ref.current, start: 'top 35%', end: 'bottom bottom', scrub: 0.4, onUpdate: (s) => { if (s.progress > 0.3 && !snapped) { snapped = true; play('crunch') } if (s.progress < 0.1) snapped = false } } })
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ref.current, start: 'top 35%', end: 'bottom bottom', scrub: 0.2, onUpdate: (s) => { if (s.progress > 0.3 && !snapped) { snapped = true; play('crunch') } if (s.progress < 0.1) snapped = false } } })
       .to(at, { f: N - 1, duration: 0.86, onUpdate: () => { frame.current = Math.round(at.f); player.current?.show(frame.current) } }, 0)
       .fromTo('[data-after]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.16 }, 0.72)
   })

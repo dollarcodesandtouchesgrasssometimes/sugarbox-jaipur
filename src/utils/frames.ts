@@ -13,7 +13,7 @@ interface Options { url: (i: number) => string; count: number; /** frames kept d
  */
 export function playFrames(canvas: HTMLCanvasElement, { url, count, around = 7, still }: Options) {
   const g = canvas.getContext('2d')!, files = new Map<number, Blob>(), ready = new Map<number, ImageBitmap>(), busy = new Set<number>()
-  let wanted = still ?? 0, drawn = -1, raf = 0, live = true
+  let wanted = still ?? 0, drawn = -1, raf = 0, live = true, later = 0
   const anchor = (i: number) => i % 10 === 0 || i === count - 1
   const paint = () => {
     raf = 0
@@ -36,7 +36,11 @@ export function playFrames(canvas: HTMLCanvasElement, { url, count, around = 7, 
   const load = async () => { while (live && queue.length) { const i = queue.shift()!; try { const r = await fetch(url(i)); if (r.ok) { files.set(i, await r.blob()); if (live) decode() } } catch { /* a neighbour stands in */ } } }
   for (let k = 0; k < 6; k++) void load()
   return {
-    show(i: number) { if (i === wanted) return; wanted = i; ask(); decode() },
-    stop() { live = false; cancelAnimationFrame(raf); ready.forEach((b) => b.close()); ready.clear(); files.clear() },
+    show(i: number) {
+      if (i === wanted) return
+      const jump = Math.abs(i - wanted) > 4; wanted = i; ask()
+      clearTimeout(later); if (jump) later = window.setTimeout(decode, 80); else decode() // racing past: the stand-ins are enough
+    },
+    stop() { live = false; clearTimeout(later); cancelAnimationFrame(raf); ready.forEach((b) => b.close()); ready.clear(); files.clear() },
   }
 }

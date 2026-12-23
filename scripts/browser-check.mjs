@@ -20,7 +20,7 @@ const jobs = [
     await p.goto(base + '/'); const nav = p.getByRole('navigation', { name: 'Main', exact: true })
     await nav.getByRole('link', { name: 'Menu' }).click(); await p.waitForURL('**/menu'); await p.getByRole('heading', { name: 'The menu' }).waitFor()
     await nav.getByRole('link', { name: 'Gifting' }).click(); await p.waitForURL('**/gifting'); await p.getByRole('heading', { level: 1 }).waitFor()
-    for (const [t, id] of [['Our Story', 'our-story'], ['Visit Us', 'visit']]) { await p.evaluate(() => scrollTo(0, 0)); await nav.getByRole('link', { name: t }).click(); await p.waitForFunction((id) => Math.abs(document.getElementById(id)?.getBoundingClientRect().top ?? 999) < 160, id) }
+    for (const [t, id] of [['The Café', 'cafe'], ['Visit Us', 'visit']]) { await p.evaluate(() => scrollTo(0, 0)); await nav.getByRole('link', { name: t }).click(); await p.waitForFunction((id) => Math.abs(document.getElementById(id)?.getBoundingClientRect().top ?? 999) < 160, id) }
     await p.goBack(); await p.goBack(); await p.waitForURL('**/gifting')
     await p.goto(base + '/menu?category=cookies&item=nutella-cookie-tin'); await p.getByRole('dialog', { name: 'Nutella Cookie Tin' }).waitFor(); await p.keyboard.press('Escape'); await p.waitForFunction(() => !location.search.includes('item=')); await p.locator('.menu-stage').first().waitFor(); assert.equal(await p.locator('.menu-stage').count(), 1)
     await p.goto(base + '/nothing-here'); await p.waitForURL(base + '/')
@@ -31,26 +31,57 @@ const jobs = [
     await p.getByRole('button', { name: 'Previous dessert' }).click(); assert.match(await name(p), /Strawberry/)
     for (let i = 0; i < 25; i++) await p.locator('.hero-picker button').nth(i % 4).click({ delay: 0 })
     assert.match(await name(p), /Lava/); await p.waitForTimeout(1500)
-    const shown = () => p.evaluate(() => ['product', 'word', 'info', 'back'].map((k) => [...document.querySelectorAll(`.hero [data-${k}]`)].flatMap((e, i) => { const c = getComputedStyle(e); return c.visibility !== 'hidden' && Number(c.opacity) > 0.01 ? [`${i}:${Number(c.opacity).toFixed(2)}`] : [] }).join())); assert.deepEqual(await shown(), Array(4).fill('0:1.00'))
-    // interrupt a switch over and over: nothing may jump, and the background layers must always add up to one
+    // what is really in view, per layer
+    const shown = () => p.evaluate(() => ['product', 'word', 'info', 'back'].map((k) => [...document.querySelectorAll(`.hero [data-${k}]`)].flatMap((e, i) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return c.visibility !== 'hidden' && Number(c.opacity) > 0.01 && r.left < innerWidth && r.right > 0 ? [i] : [] }).join())); assert.deepEqual(await shown(), Array(4).fill('0'))
+    // interrupt over and over: always a dessert in view, never more than two, and nothing may jump
     const worst = await p.evaluate(async () => {
-      const q = (s) => [...document.querySelectorAll(s)], next = document.querySelector('[aria-label="Next dessert"]'), back = document.querySelector('[aria-label="Previous dessert"]'), read = () => q('.hero [data-product]').map((e) => ({ x: new DOMMatrix(getComputedStyle(e).transform).e / e.offsetWidth, o: Number(getComputedStyle(e).opacity) }))
-      let last = read(), t = performance.now(), jump = 0, light = 0
-      for (let f = 0; f < 150; f++) {
+      const q = (s) => [...document.querySelectorAll(s)], next = document.querySelector('[aria-label="Next dessert"]'), back = document.querySelector('[aria-label="Previous dessert"]')
+      const read = () => q('.hero [data-product]').map((e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, on: r.right > 0 && r.left < innerWidth } })
+      let last = read(), t = performance.now(), jump = 0, most = 0, empty = 0
+      for (let f = 0; f < 200; f++) {
         const now = await new Promise(requestAnimationFrame), was = last, slow = Math.max(1, (now - t) / 17); t = now; last = read()
-        last.forEach((a, i) => { if (Math.min(a.o, was[i].o) > 0.05) jump = Math.max(jump, Math.abs(a.x - was[i].x) / slow) })
-        light = Math.max(light, Math.abs(1 - q('.hero [data-back]').reduce((n, e) => n + Number(getComputedStyle(e).opacity), 0)))
+        last.forEach((a, i) => { if (a.on && was[i].on) jump = Math.max(jump, Math.abs(a.x - was[i].x) / innerWidth / slow) }); const n = last.filter((a) => a.on).length; most = Math.max(most, n); if (!n) empty += now - t || 1
         if (f % 11 === 0) (f % 33 ? next : back).click()
       }
-      return { jump, light }
-    }); assert.ok(worst.jump < 0.12 && worst.light < 0.02, JSON.stringify(worst)); await p.waitForTimeout(1300); assert.equal(new Set(await shown()).size, 1)
+      return { jump, most, empty }
+    }); assert.ok(worst.jump < 0.16 && worst.most <= 2 && worst.empty <= 4, JSON.stringify(worst)); await p.waitForTimeout(1700)
+    const end = await shown(), at = await p.locator('.hero-picker button').evaluateAll((l) => l.findIndex((e) => e.getAttribute('aria-current') === 'true' || e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true')); assert.deepEqual(end, Array(4).fill(String(at)), 'the last choice wins everywhere')
     const y = await p.evaluate(() => scrollY); await p.mouse.move(600, 400); await p.mouse.wheel(0, 500); await p.waitForFunction((y) => scrollY > y + 300, y)
+  }],
+  ['hero: the cookie spins under the pointer and settles', {}, async (p) => {
+    await p.goto(base + '/'); await p.waitForSelector('.hero[data-live=true]'); await p.waitForTimeout(1500)
+    const angle = () => p.evaluate(() => Number(document.querySelector('.hero [data-angle]')?.dataset.angle ?? 0)), r = await p.locator('.hero-grab').boundingBox(), turn = Math.PI * 2
+    await p.mouse.move(60, 300); await p.waitForTimeout(400); assert.equal(await angle(), 0, 'still while the pointer is elsewhere in the hero')
+    await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.waitForTimeout(500); const a = await angle(), t = Date.now(); assert.ok(a > 0.1); await p.waitForTimeout(3500); const b = await angle(), speed = (b - a) / ((Date.now() - t) / 1000); assert.ok(speed > turn / 6.6 && speed < turn / 4.6, `a turn every ${(turn / speed).toFixed(1)}s`)
+    await p.mouse.move(60, 300); const left = await angle(), path = []; for (let i = 0; i < 30; i++) { path.push(await angle()); await p.waitForTimeout(100) }
+    const stop = path.at(-1), off = Math.abs(stop - turn * Math.round(stop / turn)); assert.ok(off < 0.01, `rests ${off} away`); assert.ok(Math.abs(stop - left) < turn * 0.75 || stop === 0, 'does not unwind'); await p.waitForTimeout(300); assert.equal(await angle(), stop)
+  }],
+  ['favourites: rows line up and nothing shifts', { viewport: { width: 1440, height: 900 } }, async (p) => {
+    await p.goto(base + '/'); await p.locator('.collection').scrollIntoViewIfNeeded(); await p.waitForTimeout(1500)
+    const rows = await p.evaluate(() => { const c = [...document.querySelectorAll('.pick')].map((e) => [e.querySelector('.tile'), e.querySelector('h3'), e.querySelector('p'), e.querySelector('.btn')].map((x) => Math.round(x.getBoundingClientRect().top + scrollY))); return [c.slice(0, 3), c.slice(3)] })
+    assert.equal(rows.flat().length, 6); for (const row of rows) for (let k = 0; k < 4; k++) assert.ok(Math.max(...row.map((c) => c[k])) - Math.min(...row.map((c) => c[k])) <= 1, JSON.stringify(row))
+  }],
+  ['removed sections stay removed', {}, async (p) => {
+    await p.goto(base + '/'); for (const s of ['.strip', '.story', '.feed', '#our-story']) assert.equal(await p.locator(s).count(), 0, s)
+    for (const t of ['A little happiness in every box', 'Fresh from the feed', 'Our Story', 'Treat yourself']) assert.equal(await p.getByText(t).count(), 0, t)
+    const dead = await p.evaluate(() => [...document.querySelectorAll('a[href*="#"]')].map((a) => a.getAttribute('href').split('#')[1]).filter((id) => id && !document.getElementById(id))); assert.deepEqual(dead, [])
+    assert.ok(await p.locator('footer a[href*="instagram.com"], #visit a[href*="instagram.com"]').count() >= 2)
+  }],
+  ['scrolling never freezes', { viewport: { width: 1440, height: 900 } }, async (p) => {
+    await p.goto(base + '/'); await p.waitForTimeout(2500); await p.mouse.move(720, 450)
+    await p.evaluate(() => { window.long = []; new PerformanceObserver((l) => window.long.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ type: 'longtask' }) })
+    for (let i = 0; i < 90; i++) { await p.mouse.wheel(0, 110); await p.waitForTimeout(40) }
+    const long = await p.evaluate(() => window.long); assert.ok(Math.max(0, ...long) < 120, `tasks over 50 ms: ${long}`)
   }],
   ['hero: swipe on a phone', phone, async (p, c) => {
     await p.goto(base + '/'); await p.waitForTimeout(600); const t = await c.newCDPSession(p)
     const swipe = async (a, b) => { await t.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a[0], y: a[1] }] }); for (let i = 1; i <= 6; i++) await t.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a[0] + ((b[0] - a[0]) * i) / 6, y: a[1] + ((b[1] - a[1]) * i) / 6 }] }); await t.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) }
     await swipe([300, 330], [90, 340]); await p.waitForTimeout(300); assert.match(await name(p), /Biscoff/)
     await swipe([200, 500], [205, 200]); await p.waitForTimeout(500); assert.match(await name(p), /Biscoff/); assert.ok(await p.evaluate(() => scrollY) > 100, 'vertical swipe scrolls')
+    // a slow drag on the cookie turns it and leaves the dessert alone
+    await p.evaluate(() => scrollTo(0, 0)); await p.locator('.hero-picker button').first().tap(); await p.waitForSelector('.hero[data-live=true]'); await p.waitForTimeout(1500); const r = await p.locator('.hero-grab').boundingBox(), y = r.y + r.height / 2
+    await t.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 120, y }] }); await p.waitForTimeout(260); for (let i = 1; i <= 8; i++) { await t.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 120 + i * 14, y }] }); await p.waitForTimeout(30) }
+    assert.ok(Math.abs(await p.evaluate(() => Number(document.querySelector('.hero [data-angle]').dataset.angle))) > 0.4, 'drag turns the cookie'); await t.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); assert.match(await name(p), /Lava/)
   }],
   ['menu: search, filters, empty state', {}, async (p) => {
     await p.goto(base + '/menu'); await p.locator('.item').first().waitFor(); assert.equal(await p.locator('.item').count(), 19)
@@ -81,11 +112,10 @@ const jobs = [
     await p.goto(base + '/'); await p.getByRole('button', { name: 'Open menu' }).tap(); const m = p.getByRole('dialog', { name: 'Menu' }); await m.getByRole('link', { name: 'Gifting' }).tap(); await p.waitForURL('**/gifting'); assert.equal(await p.locator('dialog[open]').count(), 0)
     await p.goto(base + '/menu'); await p.locator('.item').first().getByRole('button', { name: /^Add:/ }).tap(); await p.locator('[data-bag]').tap(); await p.waitForTimeout(900); const box = await p.locator(".cart").boundingBox(); assert.ok(Math.abs(box.x) < 1 && box.width < 391 && box.height < 845, JSON.stringify(box)); await p.getByRole('button', { name: 'Continue on WhatsApp' }).waitFor()
   }],
-  ['links, map, sound and gallery', {}, async (p) => {
+  ['links, map and sound', {}, async (p) => {
     await p.goto(base + '/'); const s = p.getByRole('button', { name: 'Sound' }); assert.equal(await s.getAttribute('aria-pressed'), 'false'); await s.click(); assert.equal(await s.getAttribute('aria-pressed'), 'true'); await p.reload(); assert.equal(await s.getAttribute('aria-pressed'), 'true'); await s.click()
     await p.locator('#visit').scrollIntoViewIfNeeded(); await p.locator('.visit-map iframe').waitFor({ state: 'attached' }); assert.equal(await p.getByRole('link', { name: 'Get directions' }).getAttribute('href'), 'https://maps.app.goo.gl/1LZjWbSVANsrFTwb6')
     for (const a of await p.locator('a[target=_blank]').all()) assert.match(await a.getAttribute('rel'), /noopener/)
-    if (await p.locator('.feed').count()) { await p.locator('.feed-row button').first().click(); const l = p.getByRole('dialog', { name: 'Photo' }); await l.getByRole('button', { name: 'Next photo' }).click(); assert.match(await l.getByRole('link').getAttribute('href'), /instagram\.com/); await p.keyboard.press('Escape'); assert.equal(await p.locator('dialog[open]').count(), 0) }
   }],
   ['reduced motion', { reducedMotion: 'reduce' }, async (p) => {
     await p.goto(base + '/'); await p.locator('.hero-picker button').nth(1).click(); await p.waitForTimeout(100); assert.equal(await p.locator('.hero-word > span').nth(1).evaluate((e) => getComputedStyle(e).visibility + getComputedStyle(e).opacity), 'visible1'); assert.equal(await p.locator('.hero canvas').count(), 0)

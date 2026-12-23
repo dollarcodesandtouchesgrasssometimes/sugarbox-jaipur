@@ -23,7 +23,7 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3rem; padding: 0.4rem 1.6rem; border-radius: 99px; font-family: var(--font-interface); font-weight: 600; font-size: var(--text-ui); line-height: 1.15; text-align: center; background: var(--btn-bg, var(--color-burgundy)); color: var(--btn-ink, var(--color-vanilla)); transition: transform 0.22s var(--ease-settle), background-color 0.22s, color 0.22s; }
   .btn:active { transform: scale(0.965); }
   .btn-cream { --btn-bg: var(--color-vanilla); --btn-ink: var(--color-burgundy); }
-  .btn-line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+  .btn-line { background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
   @media (hover: hover) {
     .btn:hover { background: color-mix(in srgb, var(--btn-bg, var(--color-burgundy)) 86%, var(--btn-ink, #000)); }
     .btn-line:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
@@ -54,4 +54,4 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
-@layer base { .nav, .hero, .feed, .footer, .concierge { --gutter: var(--gutter-wide); } }
+@layer base { .nav, .hero, .footer, .concierge { --gutter: var(--gutter-wide); } }

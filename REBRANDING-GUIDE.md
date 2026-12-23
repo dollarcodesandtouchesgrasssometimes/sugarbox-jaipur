@@ -11,7 +11,7 @@ Copy the folder without `node_modules`, `dist`, `demo-media` and `research`, the
 | 5 | `src/data/hero.ts` | Four hero products: word, copy, colours, loose ingredients and their positions |
 | 6 | `src/config/seo.ts` | Titles and descriptions |
 | 7 | `src/config/features.ts` | Switch off what the client does not need |
-| 8 | `src/data/{gallery,reviews,cafe}.ts` | Photographs, approved reviews, café views |
+| 8 | `src/data/{reviews,cafe}.ts` | Photographs, approved reviews, café views |
 | 9 | `src/config/animation.ts` | Timings and easing |
 | 10 | `index.html`, `public/favicon.svg`, `public/assets/og.jpg` | First-paint picture and title, icon, share picture |
 

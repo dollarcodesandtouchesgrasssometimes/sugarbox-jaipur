@@ -8,10 +8,12 @@ import { features } from '@/config/features'
 import { productBySlug } from '@/data/products'
 import Home from '@/pages/Home'
 import { cart } from '@/services/cart'
+import { smoothWheel } from '@/services/scroll'
 
 const Menu = lazy(() => import('@/pages/Menu'))
 const Gifting = lazy(() => import('@/pages/Gifting'))
 
+if (features.smoothScroll) void smoothWheel()
 cart.init((slug) => productBySlug.has(slug))
 const router = createBrowserRouter([{ element: <Layout />, children: [
   { path: '/', element: <Home /> },

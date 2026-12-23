@@ -9,6 +9,8 @@ export interface Picture {
   alt: string
   /** 'concept' = our own render, 'listing' = the business's photo, awaiting written approval */
   origin: 'concept' | 'listing'
+  /** Tiles only: centre and width of the dessert's base, % of the picture, for its shadow */
+  foot?: number[]
 }
 
 export interface Product {
@@ -22,6 +24,8 @@ export interface Product {
   /** The owner's confirmed direct-order price. Production shows only this. */
   approvedPrice: number | null
   image: Picture | null
+  /** The same dessert on the shared stage: equal visual size, one ground line. Used wherever products stand side by side. */
+  tile: Picture | null
   gallery: Picture[]
   modelUrl: string | null
   featured: boolean
@@ -33,8 +37,6 @@ export interface Product {
 }
 
 export interface Category { id: CategoryId; name: string; line: string; heroSlug: string; background: string; ink: string }
-
-export interface GalleryItem { id: string; type: 'image' | 'video'; picture: Picture; videoUrl?: string; href: string; caption: string }
 
 export interface Review { author: string; text: string; url: string; approvedForReuse: boolean }
 

@@ -2,18 +2,23 @@
   /* Phones first: the hero is a plain column that grows when it has to. */
   .hero { position: relative; isolation: isolate; overflow: hidden; background: #2a0508; touch-action: pan-y; user-select: none; min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; padding: calc(var(--nav-h) + env(safe-area-inset-top) + var(--s2)) 0 max(var(--s4), env(safe-area-inset-bottom)); }
   .hero-backs { position: absolute; inset: 0; z-index: -3; isolation: isolate; }
-  .hero-backs > div { position: absolute; inset: 0; mix-blend-mode: plus-lighter; background: radial-gradient(115% 95% at 50% 46%, transparent 52%, rgb(20 3 5 / 0.34)), radial-gradient(72vmax 54vmax at 50% 44%, var(--glow), var(--bg) 78%); }
-  .hero[data-moving] :is([data-back], [data-word], [data-product]) { will-change: transform, opacity; }
+  .hero-backs > div { position: absolute; inset: 0; background: radial-gradient(115% 95% at 50% 46%, transparent 52%, rgb(20 3 5 / 0.34)), radial-gradient(72vmax 54vmax at 50% 44%, var(--glow), var(--bg) 78%); }
   .hero-word { z-index: -1; overflow: hidden; display: grid; justify-items: center; line-height: 1; white-space: nowrap; pointer-events: none; }
   .hero-word > span { grid-area: 1 / 1; align-self: end; font-size: calc(var(--m) * 1vw); padding: 0.08em 0.1em 0.16em; }
-  .hero-stage { position: relative; align-self: center; justify-self: center; width: min(80vw, 43svh); aspect-ratio: 1.24; margin-top: -2.75rem; }
-  .hero-product { position: absolute; inset: calc(var(--lift, 0) * -1%) 0 calc(var(--lift, 0) * 1%); display: grid; place-items: center; }
+  .hero-stage { perspective: 1400px; position: relative; align-self: center; justify-self: center; width: min(80vw, 43svh); aspect-ratio: 1.24; margin-top: -2.75rem; }
+  .hero-product { position: absolute; inset: calc(var(--lift, 0) * -1%) 0 calc(var(--lift, 0) * 1%); display: grid; place-items: center; will-change: transform; }
+  /* the other desserts wait beside the stage, already painted, so a switch only has to move them */
+  .hero-product:not([data-on]) { transform: translateX(115vw); pointer-events: none; }
+  .hero-product[data-model] .body { width: 100%; }
+  /* the cookie's own outline, not the whole hero */
+  .hero-grab { position: absolute; left: 1%; right: 1%; top: 50%; aspect-ratio: 1.6; translate: 0 -50%; border-radius: 50%; touch-action: pan-y; cursor: grab; }
   .hero-product > .body { position: relative; width: calc(var(--s) * 100%); }
   .hero-product img { width: 100%; display: block; }
   .hero-product .ground { position: absolute; left: 4%; right: 4%; bottom: -9%; height: 30%; background: radial-gradient(closest-side, rgb(14 1 3 / 0.6), rgb(14 1 3 / 0.26) 50%, rgb(14 1 3 / 0.07) 78%, transparent); }
   .hero-sprites { position: absolute; inset: 0; pointer-events: none; }
   .hero-sprites img { position: absolute; translate: -50% -50%; }
-  .hero-canvas { position: absolute !important; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+  .hero-canvas, .hero-canvas * { pointer-events: none !important; } /* fiber sets this inline */
+  .hero-canvas { position: absolute !important; inset: 0; opacity: 0; transition: opacity 0.4s; }
   .hero[data-live='true'] .hero-canvas { opacity: 1; }
   .hero[data-live='true'] .hero-sprites { display: none; }
 

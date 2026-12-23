@@ -14,4 +14,6 @@ export const features = {
   enable3D: true,
   enableSound: true,
   enableCafeTour: true,
+  /** Eased mouse-wheel scrolling (Lenis) on computers. `false` gives the browser's own. */
+  smoothScroll: import.meta.env.VITE_NATIVE_SCROLL !== '1',
 }

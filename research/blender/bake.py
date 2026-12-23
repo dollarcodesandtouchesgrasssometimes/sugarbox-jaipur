@@ -2,19 +2,22 @@
 import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from painted import *
 d,out,name,tris,size,*ck=sys.argv[sys.argv.index('--')+1:]; tris,size=int(tris),int(size); s=reset(4,(64,64)); s.cycles.use_denoising=False
 if ck: 
-    D=np.load(ck[0]); H=[obj(p+h,D[p+h+'_v'],D[p+h+'_f'],D[p+h+'_a'] if p=='dough' else None,m) for p,m in(('dough',dough_mat()),('choc',choc_mat())) for h in 'LR']
+    D=np.load(ck[0]); H=[obj(p,D[p+'_v'],D[p+'_f'],D[p+'_a'] if p=='dough' else None,m) for p,m in(('dough',dough_mat()),('choc',choc_mat()))]
 else: H=load(name,d)
 if ck or name.startswith('cookie'):
     for o in H: o.data.flip_normals() # the cookie volume was meshed inside out
 for o in H: o.select_set(True)
 c=np.concatenate([np.array([v.co for v in o.data.vertices]) for o in H]); c=(c.min(0)+c.max(0))/2
-# low poly: duplicate, join, fuse the two halves, simplify
-bpy.ops.object.select_all(action='DESELECT'); L=[]
-for o in H: q=o.copy(); q.data=o.data.copy(); q.data.materials.clear(); bpy.context.collection.objects.link(q); q.select_set(True); L.append(q)
-bpy.context.view_layer.objects.active=L[0]
-if len(L)>1: bpy.ops.object.join()
-low=bpy.context.object; low.name=name
-if len(L)>1: r=low.modifiers.new('r','REMESH'); r.mode='VOXEL'; r.voxel_size=.012; bpy.ops.object.modifier_apply(modifier='r')
+# low poly: the cookie brings its own closed skin; everything else duplicates and joins its parts
+bpy.ops.object.select_all(action='DESELECT')
+if ck: low=obj(name,D['whole_v'],D['whole_f']); low.data.flip_normals(); low.select_set(True); bpy.context.view_layer.objects.active=low
+else:
+    L=[]
+    for o in H: q=o.copy(); q.data=o.data.copy(); q.data.materials.clear(); bpy.context.collection.objects.link(q); q.select_set(True); L.append(q)
+    bpy.context.view_layer.objects.active=L[0]
+    if len(L)>1: bpy.ops.object.join()
+    low=bpy.context.object; low.name=name
+    if len(L)>1: r=low.modifiers.new('r','REMESH'); r.mode='VOXEL'; r.voxel_size=.012; bpy.ops.object.modifier_apply(modifier='r')
 m=low.modifiers.new('d','DECIMATE'); m.ratio=min(1,tris/len(low.data.polygons)); bpy.ops.object.modifier_apply(modifier='d')
 while low.data.color_attributes: low.data.color_attributes.remove(low.data.color_attributes[0])
 low.data.polygons.foreach_set('use_smooth',np.ones(len(low.data.polygons),bool))

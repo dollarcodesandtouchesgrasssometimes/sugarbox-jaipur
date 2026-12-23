@@ -55,18 +55,18 @@ def world(c,s):
     w=bpy.data.worlds.new('W'); bpy.context.scene.world=w; w.use_nodes=True; b=w.node_tree.nodes['Background']; b.inputs[0].default_value=(*c,1); b.inputs[1].default_value=s
 def studio():
     world((.55,.42,.36),.25); area((-2.6,-1.2,3.4),(0,0,.2),1.8,190,(1,.93,.84)); area((2.8,1.8,2.2),(0,0,.2),1.2,170,(1,.72,.55)); area((.6,-3.6,1.2),(0,0,.2),2.4,38,(1,.9,.82)); area((-1.4,3,1.4),(0,0,.3),1.,90,(1,.55,.45))
-def choc_mat(name='Choc',c='#2a120b',rough=.28): 
+def choc_mat(name='Choc',c='#200d07',rough=.27): 
     m=Mat(name,Roughness=rough,IOR=1.46,Coat_Weight=.25,Coat_Roughness=.12); m.set('Base_Color',hexc(c)); m.bump(m.noise(9,3),.12,.02); return m.m
 def dough_mat():
     m=Mat('Dough',Roughness=.78,Subsurface_Weight=.12,Subsurface_Scale=.05); m.b.inputs['Subsurface Radius'].default_value=(1,.45,.2)
     a=m.n('ShaderNodeVertexColor',layer_name='A'); sp=m.n('ShaderNodeSeparateColor'); m.l(a.outputs[0],sp.inputs[0])
     g=m.n('ShaderNodeNewGeometry'); pz=m.n('ShaderNodeSeparateXYZ'); m.l(g.outputs['Position'],pz.inputs[0])
-    base=m.ramp(m.noise(5,8,.68),[(.3,hexc('#6f3613')),(.5,hexc('#a05c22')),(.72,hexc('#c4823c'))])
-    fine=m.ramp(m.noise(60,4,.7),[(.3,(.55,.5,.45)),(.6,(1,1,1))]); base=m.mix(.55,base,fine,'MULTIPLY')
-    edge=m.ramp(pz.outputs[2],[(.0,hexc('#6e3512')),(.22,(1,1,1))]); base=m.mix(.6,base,edge,'MULTIPLY')
+    base=m.ramp(m.noise(5,8,.68),[(.28,hexc('#87451a')),(.5,hexc('#b2682b')),(.74,hexc('#cf8d49'))])
+    fine=m.ramp(m.noise(60,4,.7),[(.3,(.74,.68,.62)),(.6,(1,1,1))]); base=m.mix(.55,base,fine,'MULTIPLY')
+    edge=m.ramp(pz.outputs[2],[(.0,hexc('#c98f5c')),(.2,(1,1,1))]); base=m.mix(.6,base,edge,'MULTIPLY')
     pt=m.ramp(g.outputs['Pointiness'],[(.44,hexc('#d9a261')),(.5,(1,1,1)),(.56,hexc('#8a4c22'))]); base=m.mix(.75,base,pt,'MULTIPLY')
-    spots=m.ramp(m.noise(2.6,6,.75),[(.42,(1,1,1)),(.66,hexc('#9a6238'))]); base=m.mix(.7,base,spots,'MULTIPLY')
+    spots=m.ramp(m.noise(2.6,6,.75),[(.4,(1,1,1)),(.72,hexc('#a87248'))]); base=m.mix(.55,base,spots,'MULTIPLY')
     base=m.mix(sp.outputs[1],base,hexc('#b87a3c')); 
     ins=m.ramp(m.noise(34,6,.7),[(.32,hexc('#a5652c')),(.68,hexc('#e2b273'))]); m.l(m.mix(sp.outputs[0],base,ins),m.b.inputs['Base Color'])
-    m.bump(m.noise(70,6,.75),.75,.016); return m.m
+    m.bump(m.noise(70,6,.75),.6,.014); return m.m
 def render(path): bpy.context.scene.render.filepath=str(path); bpy.ops.render.render(write_still=True)

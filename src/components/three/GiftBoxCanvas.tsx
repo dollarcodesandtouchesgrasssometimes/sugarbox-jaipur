@@ -1,10 +1,11 @@
 import { RoundedBox } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CanvasTexture, DoubleSide, MathUtils, NeutralToneMapping, PlaneGeometry, SRGBColorSpace, type Group, type PerspectiveCamera, type SpotLight } from 'three'
+import { CanvasTexture, DoubleSide, MathUtils, NeutralToneMapping, PlaneGeometry, SRGBColorSpace, type Group, type Mesh, type MeshStandardMaterial, type PerspectiveCamera, type SpotLight, type Texture } from 'three'
 import { brand } from '@/config/brand'
 import { gsap } from '@/hooks/useGsap'
 import { isCovered, isLowPower } from '@/utils/env'
+import { quiet } from '@/utils/quiet'
 import { Model } from './Model'
 import { compileInBackground, sceneRatio, SteadyFrames, step } from './Quality'
 import { Studio } from './Studio'
@@ -42,7 +43,21 @@ function Box({ open, onCompiled, onReady }: { open: boolean; onCompiled: (done: 
   const ground = useMemo(softShadow, [])
   // the lamp turns with the box, so its shadows only change when the lid moves
   useEffect(() => { gl.shadowMap.autoUpdate = false; if (light.current && whole.current) light.current.target = whole.current; invalidate() }, [gl, invalidate])
-  useEffect(() => { let live = true; void compileInBackground(gl, scene, camera).then(() => { if (live) onCompiled(true) }); return () => { live = false } }, [gl, scene, camera, onCompiled])
+  // one job per quiet moment: shaders, then each picture to the graphics card, then the first drawing. Opening the box skips the waiting.
+  const hurry = useRef(open); useEffect(() => { if (open) hurry.current = true }, [open])
+  useEffect(() => {
+    let live = true
+    const pause = () => (hurry.current ? Promise.resolve() : quiet(250))
+    const prepare = async () => {
+      await compileInBackground(gl, scene, camera)
+      const maps = new Set<Texture>()
+      scene.traverse((o) => { const m = (o as Mesh).material as MeshStandardMaterial | undefined; for (const t of [m?.map, m?.normalMap, m?.roughnessMap]) if (t?.image) maps.add(t) })
+      for (const t of maps) { await pause(); if (!live) return; gl.initTexture(t) }
+      await pause(); if (live) onCompiled(true)
+    }
+    void prepare()
+    return () => { live = false }
+  }, [gl, scene, camera, onCompiled])
   useEffect(() => {
     // the pointer matters only when it is near enough to turn the box
     const move = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !isCovered()) invalidate() }

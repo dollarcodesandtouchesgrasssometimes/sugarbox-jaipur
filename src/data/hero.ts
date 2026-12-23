@@ -1,11 +1,11 @@
 /** Hero order, copy, palettes and ingredient placement. x and y are % of the hero; size is % of the screen's shorter side. At most three ingredients, two on phones. */
 export type IngredientModel = 'choc0' | 'choc1' | 'hazelnut' | 'biscuit' | 'biscuit_half' | 'wafer' | 'strawberry' | 'strawberry_half' | 'shaving' | 'cookie2_fragA'
 export interface Ingredient { model: IngredientModel; x: number; y: number; size: number; rot: [number, number, number]; mobile?: { x: number; y: number; size: number } }
-export interface HeroSlide { slug: string; enabled: boolean; /** wordSize is in vw on desktop, wordSizeMobile in vw on phones */ word: string; wordSize: number; wordSizeMobile: number; copy: string; background: string; glow: string; wordColour: string; ink: string; tone: 'dark' | 'light'; scale: number; /** raises the dessert into the word, % of the stage height */ lift: number; /** nudges only the still picture down, to sit where the 3D model does */ drop?: number; ingredients: Ingredient[] }
+export interface HeroSlide { slug: string; enabled: boolean; /** wordSize is in vw on desktop, wordSizeMobile in vw on phones */ word: string; wordSize: number; wordSizeMobile: number; copy: string; background: string; glow: string; wordColour: string; ink: string; tone: 'dark' | 'light'; scale: number; /** raises the dessert into the word, % of the stage height */ lift: number; /** nudges only the still picture down, to sit where the 3D model does, % */ drop?: number; ingredients: Ingredient[] }
 
 const all: HeroSlide[] = [
   {
-    slug: 'nutella-cookie-lava-bomb', enabled: true, word: 'Cookie Lava', wordSize: 12.6, wordSizeMobile: 14.8, scale: 1, lift: 11, drop: 9.5, copy: 'A warm cookie, a molten centre and a little bit of chaos.',
+    slug: 'nutella-cookie-lava-bomb', enabled: true, word: 'Cookie Lava', wordSize: 12.6, wordSizeMobile: 14.8, scale: 1, lift: 11, drop: 8, copy: 'A warm cookie, a molten centre and a little bit of chaos.',
     background: '#4a070d', glow: '#8d1721', wordColour: '#fff5e6', ink: '#fff5e6', tone: 'dark',
     ingredients: [
       { model: 'hazelnut', x: 28, y: 43, size: 6.5, rot: [0.5, 0.2, 0.6], mobile: { x: 90, y: 27, size: 7 } },

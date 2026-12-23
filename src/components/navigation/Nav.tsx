@@ -9,7 +9,7 @@ import { countItems, useCart } from '@/services/cart'
 import { toggleSound, useSound } from '@/services/sound'
 import { setUi, useUi } from '@/services/ui'
 
-const links = [['Home', '/'], ['Menu', '/menu'], ['Our Story', '/#our-story'], ...(features.enableGifting ? [['Gifting', '/gifting']] : []), ['Visit Us', '/#visit']]
+const links = [['Home', '/'], ['Menu', '/menu'], ['The Café', '/#cafe'], ...(features.enableGifting ? [['Gifting', '/gifting']] : []), ['Visit Us', '/#visit']]
 
 export function Logo() {
   return brand.logoUrl ? <span className="logo" style={{ '--logo': `url(${brand.logoUrl})` } as CSSProperties} role="img" aria-label={brand.name} /> : <span className="wordmark">{brand.name}</span>

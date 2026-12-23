@@ -1,14 +1,21 @@
 import { useGLTF } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { MathUtils, NeutralToneMapping, type Group, type Material, type Mesh } from 'three'
+import { MathUtils, NeutralToneMapping, type Group } from 'three'
 import { Model, modelUrl } from '@/components/three/Model'
 import { sceneRatio, SteadyFrames, step } from '@/components/three/Quality'
 import { Studio } from '@/components/three/Studio'
 import { heroSlides, type HeroSlide, type Ingredient } from '@/data/hero'
 import { isCovered } from '@/utils/env'
+import { whenQuiet } from '@/utils/quiet'
+import { spinStep, type Spin } from '@/utils/spin'
 
-export interface StageMotion { /** asks for a new frame */ wake: () => void; presence: number[]; product: { x: number; spin: number; scale: number; on: number }[] }
+export interface StageMotion {
+  /** asks for a new frame */ wake: () => void
+  /** 0 = scattered, 1 = settled, per slide */ presence: number[]
+  /** where the switch has put the cookie. x is in stage widths; turn is on top of its own spin */ cookie: { x: number; turn: number; scale: number; on: boolean }
+  /** the visitor's hand: hovering, or a finger that has turned it by `drag` radians since the last frame */ held: boolean; touch: boolean; drag: number
+}
 interface Props { stage: StageMotion; active: number; running: boolean; onReady: () => void }
 
 const pointer = { x: 0, y: 0 }
@@ -24,7 +31,7 @@ export default function HeroCanvas({ stage, active, running, onReady }: Props) {
   const more = () => {
     if (loaded.length === 1) onReady()
     const next = [1, n - 1, ...heroSlides.keys()].map((d) => (first + d) % n).find((i) => !loaded.includes(i))
-    if (next !== undefined) (window.requestIdleCallback ?? setTimeout)(() => setLoaded((l) => (l.includes(next) ? l : [...l, next])))
+    if (next !== undefined) whenQuiet(() => setLoaded((l) => (l.includes(next) ? l : [...l, next])))
   }
   const mounted = loaded.includes(active) ? loaded : [...loaded, active]
   return (
@@ -73,25 +80,27 @@ function Floating({ g, side, slide, stage, warm }: { g: Ingredient; side: number
   const mobile = size.width < 768, place = mobile ? g.mobile : g
   const x = ((place?.x ?? 0) / 100 - 0.5) * v.width, y = (0.5 - (place?.y ?? 0) / 100) * v.height
   const s = (place?.size ?? 0) * (mobile ? v.width * 0.0135 : Math.min(v.width, v.height) * 0.01)
+  const drift = useRef({ x: 0, y: 0 })
   useFrame((_, dt) => {
     const o = ref.current; if (!o) return
     const p = stage.presence[slide]; o.visible = p > 0.004 || warm.current < 3
     if (!o.visible) return
-    // scatter outwards from the dessert, tumbling, then settle back and rest
-    const away = 1 - p, depth = g.size / 14, k = 1 - Math.exp(-step(dt) * 9)
-    const tx = x * (1 + away * 0.6) + pointer.x * -0.14 * depth, ty = y * (1 + away * 0.5) - away * 0.4 + pointer.y * 0.1 * depth
-    const rx = g.rot[0] + away * 1.4 + pointer.y * 0.1, ry = g.rot[1] + away * 1.8 * side + pointer.x * 0.16
-    if (Math.abs(tx - o.position.x) + Math.abs(ty - o.position.y) + Math.abs(ry - o.rotation.y) + Math.abs(rx - o.rotation.x) > 0.002) invalidate()
-    o.position.x = MathUtils.lerp(o.position.x, tx, k); o.position.y = MathUtils.lerp(o.position.y, ty, k)
-    o.rotation.set(MathUtils.lerp(o.rotation.x, rx, k), MathUtils.lerp(o.rotation.y, ry, k), g.rot[2] + away * 0.8)
-    o.scale.setScalar(Math.max(0.001, (0.4 + 0.6 * p) * Math.min(1, p * 4)))
+    // the switch places it exactly; only the pointer's nudge is smoothed
+    const away = 1 - p, depth = g.size / 14, k = 1 - Math.exp(-step(dt) * 7), d = drift.current
+    if (Math.abs(pointer.x - d.x) + Math.abs(pointer.y - d.y) > 0.004) invalidate()
+    d.x = MathUtils.lerp(d.x, pointer.x, k); d.y = MathUtils.lerp(d.y, pointer.y, k)
+    o.position.set(x * (1 + away * 0.85) - d.x * 0.14 * depth, y * (1 + away * 0.7) + away * side * 0.9 + d.y * 0.1 * depth, away * 2)
+    o.rotation.set(g.rot[0] + away * 1.9 + d.y * 0.1, g.rot[1] + away * 2.4 * side + d.x * 0.16, g.rot[2] + away * 1.1 * side)
+    o.scale.setScalar(Math.max(0.001, Math.min(1, p * 2.2)))
   })
   if (!place) return null
   return <Model ref={ref} name={g.model} size={s} position={[x, y, 0]} rotation={g.rot} />
 }
 
+const REST = -0.5, TILT = 0.53
+
 function Cookie({ scale, lift, stage, warm }: { scale: number; lift: number } & Part) {
-  const ref = useRef<Group>(null), spin = useRef<Group>(null), skin = useRef<Material[]>([])
+  const ref = useRef<Group>(null), turn = useRef<Group>(null), spin = useRef<Spin>({ angle: REST, speed: 0, target: null }), lean = useRef(0)
   const { viewport: v, size, gl, invalidate } = useThree()
   const [box, setBox] = useState<{ x: number; y: number; w: number }>()
   // line the model up with the poster it replaces
@@ -102,24 +111,21 @@ function Cookie({ scale, lift, stage, warm }: { scale: number; lift: number } & 
     setBox({ x: ((r.left + r.width / 2 - host.left) / host.width - 0.5) * v.width, y: (0.5 - (r.top + r.height * (0.5 - lift / 100) - host.top) / host.height) * v.height, w: (r.width / host.width) * v.width })
     invalidate()
   }, [gl, size, v.width, v.height, lift, invalidate])
-  // its own copy of the surface, so it can fade; see-through from the start, because changing that later rebuilds the shader
-  useEffect(() => {
-    const mine: Material[] = []
-    ref.current?.traverse((o) => { const m = o as Mesh; if (!m.isMesh) return; const c = (m.material as Material).clone(); c.transparent = true; m.material = c; mine.push(c) })
-    skin.current = mine
-    return () => mine.forEach((m) => m.dispose())
-  }, [box])
   useFrame((_, dt) => {
-    const o = ref.current, q = spin.current; if (!o || !q || !box) return
-    const p = stage.product[cookieIndex]; o.visible = p.on > 0.004 || warm.current < 3
-    if (!o.visible) return
-    const k = 1 - Math.exp(-step(dt) * 6), rx = 0.53 + pointer.y * 0.14, d = q.userData as { look: number }, look = -0.5 + pointer.x * 0.42
-    if (Math.abs(rx - o.rotation.x) + Math.abs(look - d.look) > 0.0015) invalidate()
-    skin.current.forEach((m) => { m.opacity = p.on })
-    o.position.set(box.x + p.x * box.w, box.y, 0); o.scale.setScalar(p.scale)
-    o.rotation.x = MathUtils.lerp(o.rotation.x, rx, k); d.look = MathUtils.lerp(d.look, look, k); q.rotation.y = p.spin + d.look
+    const o = ref.current, q = turn.current, p = stage.cookie, s = spin.current; if (!o || !q || !box) return
+    o.visible = p.on || warm.current < 3
+    if (!o.visible) { s.angle = REST; s.speed = 0; s.target = null; return }
+    const t = step(dt)
+    if (stage.touch) { s.angle += stage.drag; s.speed = MathUtils.lerp(s.speed, stage.drag / t, 0.35); s.target = null; stage.drag = 0 } // the finger is in charge
+    else if (spinStep(s, stage.held, REST, t)) invalidate()
+    // a small lean towards the visitor says "yes, this moves" at once
+    const to = stage.held || stage.touch ? 1 : 0; lean.current = MathUtils.lerp(lean.current, to, 1 - Math.exp(-t * 9))
+    if (Math.abs(to - lean.current) > 0.003) invalidate()
+    o.position.set(box.x + p.x * box.w, box.y, 0); o.scale.setScalar(p.scale * (1 + 0.02 * lean.current))
+    o.rotation.x = TILT + 0.07 * lean.current; q.rotation.y = s.angle + p.turn
+    gl.domElement.dataset.angle = (s.angle - REST).toFixed(3)
   })
-  return box && <group ref={ref} rotation={[0.53, 0, 0]} position={[box.x, box.y, 0]}><group ref={spin} rotation={[0, -0.5, 0]} userData={{ look: -0.5 }}><Model name="cookie" size={box.w * scale * COOKIE_FILL} /></group></group>
+  return box && <group ref={ref} rotation={[TILT, 0, 0]} position={[box.x, box.y, 0]}><group ref={turn} rotation={[0, REST, 0]}><Model name="cookie" size={box.w * scale * COOKIE_FILL} /></group></group>
 }
 
 for (const g of heroSlides[0].ingredients) useGLTF.preload(modelUrl(g.model), false, true)

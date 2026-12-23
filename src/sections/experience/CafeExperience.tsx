@@ -15,7 +15,7 @@ export function CafeExperience() {
   const view = photoViews[i]
   if (!view && !canWalk) return null
   return (
-    <section className="cafe wrap grid-frame" data-nav-bg="#260609" data-nav-ink="#fff5e6">
+    <section id="cafe" className="cafe wrap grid-frame" data-nav-bg="#260609" data-nav-ink="#fff5e6">
       <div className="cafe-photos" onPointerMove={(e) => { if (e.pointerType !== 'mouse') return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--px', String((e.clientX - r.left) / r.width - 0.5)); e.currentTarget.style.setProperty('--py', String((e.clientY - r.top) / r.height - 0.5)) }}>
         {photoViews.length ? photoViews.map((v, k) => <div key={v.name} className="cafe-photo" data-on={k === i} aria-hidden={k !== i}><Pic picture={v.picture} sizes="(max-width: 767px) 100vw, 52vw" /></div>) : <div className="cafe-photo" data-on><img src="/assets/photography/cafe-walkthrough.webp" alt="Illustrated 3D view of the café interior" loading="lazy" width={1600} height={1200} /></div>}
       </div>

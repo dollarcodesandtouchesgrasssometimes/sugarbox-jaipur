@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { nearest } from '../src/utils/frames.ts'
+import { spinStep, TURN_SECONDS } from '../src/utils/spin.ts'
 import { nextRatio, startRatio } from '../src/utils/quality.ts'
 import { parseCart, withQuantity } from '../src/services/cart.ts'
 import { clock, openState } from '../src/utils/hours.ts'
@@ -54,4 +55,17 @@ test('3D scenes start sensibly for the device and only ever step down', () => {
 })
 test('the cookie sequence shows the closest frame that has arrived', () => {
   assert.equal(nearest([], 5), -1); assert.equal(nearest([0, 10, 20], 13), 10); assert.equal(nearest([0, 10, 20], 16), 20)
+})
+
+test('the cookie spins at the same speed on any screen and settles without unwinding', () => {
+  const turn = Math.PI * 2
+  for (const hz of [30, 60, 144]) {
+    const s = { angle: -0.5, speed: 0, target: null }
+    for (let i = 0; i < hz * TURN_SECONDS * 2; i++) spinStep(s, true, -0.5, 1 / hz)
+    const left = s.angle; assert.ok(Math.abs(left + 0.5 - turn * 2) < 0.2, `${hz}: ${left}`)
+    let n = 0; while (spinStep(s, false, -0.5, 1 / hz) && n++ < hz * 5); assert.ok(n < hz * 4 && s.angle === -0.5 && s.speed === 0)
+  }
+  // let go just past half a turn: it carries on to the next full turn, never back
+  const s = { angle: 3.2, speed: 1.1, target: null }, seen = [3.2]; for (let i = 0; i < 400; i++) { if (!spinStep(s, false, -0.5, 1 / 60)) break; seen.push(s.angle) }
+  assert.ok(Math.max(...seen) > 5.7 && Math.min(...seen.slice(0, -1)) >= 3.2)
 })

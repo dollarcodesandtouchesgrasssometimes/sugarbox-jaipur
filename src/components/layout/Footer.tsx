@@ -11,7 +11,7 @@ export function Footer() {
       <div className="wrap grid-frame footer-top">
         <p className="footer-line">{brand.tagline}</p>
         <nav aria-label="Footer">
-          <Link className="link" to="/menu">Menu</Link>{features.enableGifting && <Link className="link" to="/gifting">Gifting</Link>}<Link className="link" to="/#our-story">Our Story</Link><Link className="link" to="/#visit">Visit Us</Link>
+          <Link className="link" to="/menu">Menu</Link>{features.enableGifting && <Link className="link" to="/gifting">Gifting</Link>}<Link className="link" to="/#cafe">The Café</Link><Link className="link" to="/#visit">Visit Us</Link>
         </nav>
         <div className="footer-links">
           <a className="link" href={business.links.instagram} {...ext}>Instagram</a><a className="link" href={business.links.swiggy} {...ext}>Swiggy</a><a className="link" href={business.links.zomato} {...ext}>Zomato</a><a className="link" href={business.phone.href}>{business.phone.display}</a>

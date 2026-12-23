@@ -9,9 +9,9 @@ Untouched originals are in `research/originals/`.
 | File | Original source | Resolution | Placement | Quality | Processing | Permission |
 |---|---|---|---|---|---|---|
 | `google/g01.jpg` | Google Business Profile, Shopfront after dark | 1800 × 2400 | Café section | Good, dark | Resized | Not approved, demo only |
-| `google/g02.jpg` | Google Business Profile, Tub on a menu | 2400 × 1350 | Our Story | Good | Resized | Not approved, demo only |
+| `google/g02.jpg` | Google Business Profile, Tub on a menu | 2400 × 1350 | Not shown since version 3, archived | Good | Resized | Not approved, demo only |
 | `google/g03.jpg` | Google Business Profile, Shopfront, lit | 1800 × 2400 | Café section | Very good | Cropped, one bystander's face softened | Not approved, demo only |
-| `google/g04.jpg` | Google Business Profile, Red table and tub | 1800 × 2400 | Our Story | Very good | Cropped | Not approved, demo only |
+| `google/g04.jpg` | Google Business Profile, Red table and tub | 1800 × 2400 | Not shown since version 3, archived | Very good | Cropped | Not approved, demo only |
 | `google/g05.jpg` | Google Business Profile | 1800 × 2400 | Reference only, not shown | Usable | None | Not approved, demo only |
 | `google/g06.jpg` | Google Business Profile, Nutella Rocher Brownie Tub | 1028 × 924 | Menu, favourites | Good | Cut out, resized | Not approved, demo only |
 | `google/g07.jpg` | Google Business Profile, Mirror wall | 1800 × 2400 | Café section | Very good | Cropped | Not approved, demo only |
@@ -54,21 +54,21 @@ Untouched originals are in `research/originals/`.
 | `instagram/De_9GEavad0.jpg` | [Instagram post](https://www.instagram.com/p/De_9GEavad0/) | 361 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
 | `instagram/DettIzivKtc.jpg` | [Instagram post](https://www.instagram.com/p/DettIzivKtc/) | 360 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
 | `instagram/DfEs9CfPgUx.jpg` | [Instagram post](https://www.instagram.com/p/DfEs9CfPgUx/) | 361 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
-| `instagram/DfJk67KPG8-.jpg` | [Instagram post](https://www.instagram.com/p/DfJk67KPG8-/) | 361 × 640 | Feed: molten scoop | Low, preview size | Cropped, resized | Not approved, demo only |
+| `instagram/DfJk67KPG8-.jpg` | [Instagram post](https://www.instagram.com/p/DfJk67KPG8-/) | 361 × 640 | Not shown since version 3, archived (molten scoop) | Low, preview size | Cropped, resized | Not approved, demo only |
 | `instagram/DfKRF5uvGOX.jpg` | [Instagram post](https://www.instagram.com/p/DfKRF5uvGOX/) | 361 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
 | `instagram/DfPNMp-KUbJ.jpg` | [Instagram post](https://www.instagram.com/p/DfPNMp-KUbJ/) | 360 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
-| `instagram/Dg2C0-2x54n.jpg` | [Instagram post](https://www.instagram.com/p/Dg2C0-2x54n/) | 360 × 640 | Feed: swirl top | Low, preview size | Cropped, resized | Not approved, demo only |
-| `instagram/Dg2DUS8xAZz.jpg` | [Instagram post](https://www.instagram.com/p/Dg2DUS8xAZz/) | 360 × 640 | Feed: swirl tub | Low, preview size | Cropped, resized | Not approved, demo only |
+| `instagram/Dg2C0-2x54n.jpg` | [Instagram post](https://www.instagram.com/p/Dg2C0-2x54n/) | 360 × 640 | Not shown since version 3, archived (swirl top) | Low, preview size | Cropped, resized | Not approved, demo only |
+| `instagram/Dg2DUS8xAZz.jpg` | [Instagram post](https://www.instagram.com/p/Dg2DUS8xAZz/) | 360 × 640 | Not shown since version 3, archived (swirl tub) | Low, preview size | Cropped, resized | Not approved, demo only |
 | `instagram/Dg4UA6rR4tm.jpg` | [Instagram post](https://www.instagram.com/p/Dg4UA6rR4tm/) | 361 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
-| `instagram/Dg7jR0GxRI9.jpg` | [Instagram post](https://www.instagram.com/p/Dg7jR0GxRI9/) | 360 × 640 | Feed: gold lid | Low, preview size | Cropped, resized | Not approved, demo only |
+| `instagram/Dg7jR0GxRI9.jpg` | [Instagram post](https://www.instagram.com/p/Dg7jR0GxRI9/) | 360 × 640 | Not shown since version 3, archived (gold lid) | Low, preview size | Cropped, resized | Not approved, demo only |
 | `instagram/DgZvVnEPEy6.jpg` | [Instagram post](https://www.instagram.com/p/DgZvVnEPEy6/) | 360 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
 | `instagram/DgaWl8EvV5V.jpg` | [Instagram post](https://www.instagram.com/p/DgaWl8EvV5V/) | 486 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
-| `instagram/Dghb_vPvTjH.jpg` | [Instagram post](https://www.instagram.com/p/Dghb_vPvTjH/) | 361 × 640 | Feed: strawberry slice | Low, preview size | Cropped, resized | Not approved, demo only |
-| `instagram/DghmRN2vj5H.jpg` | [Instagram post](https://www.instagram.com/p/DghmRN2vj5H/) | 360 × 640 | Feed: cookie tray | Low, preview size | Cropped, resized | Not approved, demo only |
+| `instagram/Dghb_vPvTjH.jpg` | [Instagram post](https://www.instagram.com/p/Dghb_vPvTjH/) | 361 × 640 | Not shown since version 3, archived (strawberry slice) | Low, preview size | Cropped, resized | Not approved, demo only |
+| `instagram/DghmRN2vj5H.jpg` | [Instagram post](https://www.instagram.com/p/DghmRN2vj5H/) | 360 × 640 | Not shown since version 3, archived (cookie tray) | Low, preview size | Cropped, resized | Not approved, demo only |
 | `instagram/Dgji849xtCy.jpg` | [Instagram post](https://www.instagram.com/p/Dgji849xtCy/) | 361 × 640 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
-| `instagram/DglHLohTvXW.jpg` | [Instagram post](https://www.instagram.com/p/DglHLohTvXW/) | 361 × 640 | Feed: strawberry tub | Low, preview size | Cropped, resized | Not approved, demo only |
+| `instagram/DglHLohTvXW.jpg` | [Instagram post](https://www.instagram.com/p/DglHLohTvXW/) | 361 × 640 | Not shown since version 3, archived (strawberry tub) | Low, preview size | Cropped, resized | Not approved, demo only |
 | `instagram/DhAPAHQR_V7.jpg` | [Instagram post](https://www.instagram.com/p/DhAPAHQR_V7/) | 320 × 569 | Reference only, not shown | Low, preview size | None | Not approved, demo only |
-| `instagram/DhFhwIzxHWx.jpg` | [Instagram post](https://www.instagram.com/p/DhFhwIzxHWx/) | 360 × 640 | Feed: tin | Low, preview size | Cropped, resized | Not approved, demo only |
+| `instagram/DhFhwIzxHWx.jpg` | [Instagram post](https://www.instagram.com/p/DhFhwIzxHWx/) | 360 × 640 | Not shown since version 3, archived (tin) | Low, preview size | Cropped, resized | Not approved, demo only |
 | `instagram/profile-logo.jpg` | Profile picture | 150 × 150 | Reference for the logo trace | Low, preview size | None | Not approved, demo only |
 
 ## Cutouts and logo
@@ -118,7 +118,9 @@ Untouched originals are in `research/originals/`.
 | `models/cafe.glb` | Our 3D model | 899 KB | Café walkthrough | Interpretation of public photos | Lighting baked, compressed | Ours, but show the owner first: it depicts the business |
 | `models/choc0.glb` | Our 3D model | 23 KB | Hero or gift box ingredient | High | Lighting baked, compressed | Ours |
 | `models/choc1.glb` | Our 3D model | 27 KB | Hero or gift box ingredient | High | Lighting baked, compressed | Ours |
-| `models/cookie.glb` | Our 3D model | 1481 KB | Hero, gift box | High | Lighting baked, compressed | Ours |
+| `models/cookie.glb` | Our 3D model | 47,500 triangles, 1.5 MB | Hero, gift box | High, closed surface, complete underside | Repaired and re-baked for version 3, no light baked in | Ours |
+| `products/hero-cookie*` | Photograph of our live 3D cookie | 1400 × 1077 | First picture in the hero | High | Made by `research/tools/hero_poster.mjs` | Ours |
+| `demo-media/tiles/*`, `products/tile-lava-cookie*` | The product cutouts above, evened out | 1000 × 860 | Favourites, menu | As the source | Trimmed, equal visible size, common ground line and centre | As the source |
 | `models/cookie2_fragA.glb` | Our 3D model | 203 KB | Hero or gift box ingredient | High | Lighting baked, compressed | Ours |
 | `models/cookie2_fragB.glb` | Our 3D model | 206 KB | Hero or gift box ingredient | High | Lighting baked, compressed | Ours |
 | `models/hazelnut.glb` | Our 3D model | 65 KB | Hero or gift box ingredient | High | Lighting baked, compressed | Ours |

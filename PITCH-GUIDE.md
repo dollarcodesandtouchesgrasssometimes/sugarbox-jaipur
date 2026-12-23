@@ -4,7 +4,7 @@
 
 | Time | Do | Say |
 |---|---|---|
-| 0:00 | Leave the first screen still. Move the mouse slowly over the cookie | "This is what someone in Jaipur could see when they look for you." |
+| 0:00 | Leave the first screen still, then rest the mouse on the cookie and let it turn | "This is what someone in Jaipur could see when they look for you." |
 | 0:08 | Press the right arrow key three times, slowly | "Each favourite gets its own stage. You choose which four." |
 | 0:20 | Scroll to "It's what's inside that counts" | "Your Lava Bomb, opening as they scroll." |
 | 0:28 | Scroll to "Inside the Sugar Box", press **Walk through in 3D**, go to **The counter**, then Leave | "People can step in before they visit. We built this from your public photos." |

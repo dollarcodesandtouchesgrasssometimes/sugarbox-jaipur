@@ -386,88 +386,6 @@
   "width": 1800,
   "height": 2400
  },
- "photo:red-table": {
-  "src": "/demo-media/cafe/red-table",
-  "widths": [
-   720,
-   1380
-  ],
-  "width": 1380,
-  "height": 1800
- },
- "photo:tub-menu": {
-  "src": "/demo-media/cafe/tub-menu",
-  "widths": [
-   720,
-   1400
-  ],
-  "width": 2400,
-  "height": 1350
- },
- "feed:swirl-tub": {
-  "src": "/demo-media/feed/swirl-tub",
-  "widths": [
-   360
-  ],
-  "width": 360,
-  "height": 470
- },
- "feed:strawberry-tub": {
-  "src": "/demo-media/feed/strawberry-tub",
-  "widths": [
-   360
-  ],
-  "width": 361,
-  "height": 405
- },
- "feed:tin": {
-  "src": "/demo-media/feed/tin",
-  "widths": [
-   360
-  ],
-  "width": 360,
-  "height": 430
- },
- "feed:cookie-tray": {
-  "src": "/demo-media/feed/cookie-tray",
-  "widths": [
-   320
-  ],
-  "width": 320,
-  "height": 270
- },
- "feed:molten-scoop": {
-  "src": "/demo-media/feed/molten-scoop",
-  "widths": [
-   360
-  ],
-  "width": 361,
-  "height": 490
- },
- "feed:swirl-top": {
-  "src": "/demo-media/feed/swirl-top",
-  "widths": [
-   360
-  ],
-  "width": 360,
-  "height": 400
- },
- "feed:gold-lid": {
-  "src": "/demo-media/feed/gold-lid",
-  "widths": [
-   330
-  ],
-  "width": 330,
-  "height": 420
- },
- "feed:strawberry-slice": {
-  "src": "/demo-media/feed/strawberry-slice",
-  "widths": [
-   360
-  ],
-  "width": 361,
-  "height": 260
- },
  "own:ing-biscuit": {
   "src": "/assets/ingredients/biscuit",
   "widths": [
@@ -561,9 +479,299 @@
   "widths": [
    480,
    960,
-   1103
+   1400
   ],
-  "width": 1103,
-  "height": 722
+  "width": 1501,
+  "height": 970
+ },
+ "tile:biscoff-baked-cheesecake": {
+  "src": "/demo-media/tiles/biscoff-baked-cheesecake",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   51.4,
+   50.9
+  ]
+ },
+ "tile:biscoff-tiramisu-cheesecake-tub": {
+  "src": "/demo-media/tiles/biscoff-tiramisu-cheesecake-tub",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   54.1,
+   30.5
+  ]
+ },
+ "tile:cafe-frappe": {
+  "src": "/demo-media/tiles/cafe-frappe",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   49.6,
+   35.3
+  ]
+ },
+ "tile:chameleon-beverage": {
+  "src": "/demo-media/tiles/chameleon-beverage",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   50,
+   34
+  ]
+ },
+ "tile:chocolate-shake": {
+  "src": "/demo-media/tiles/chocolate-shake",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   50.2,
+   34.6
+  ]
+ },
+ "tile:death-by-truffle-pot": {
+  "src": "/demo-media/tiles/death-by-truffle-pot",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   50.4,
+   55.7
+  ]
+ },
+ "tile:iced-latte": {
+  "src": "/demo-media/tiles/iced-latte",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   49.8,
+   34
+  ]
+ },
+ "tile:kinder-triple-chocolate-brownie": {
+  "src": "/demo-media/tiles/kinder-triple-chocolate-brownie",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   50,
+   49.5
+  ]
+ },
+ "tile:kitkat-brownie-tub": {
+  "src": "/demo-media/tiles/kitkat-brownie-tub",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   49.7,
+   44.7
+  ]
+ },
+ "tile:kunafa-brownie": {
+  "src": "/demo-media/tiles/kunafa-brownie",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   49.5,
+   25.9
+  ]
+ },
+ "tile:nutella-baked-cheesecake": {
+  "src": "/demo-media/tiles/nutella-baked-cheesecake",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   50,
+   50.5
+  ]
+ },
+ "tile:nutella-bombolini": {
+  "src": "/demo-media/tiles/nutella-bombolini",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   42.7,
+   46.3
+  ]
+ },
+ "tile:nutella-cookie-lava-bomb": {
+  "src": "/demo-media/tiles/nutella-cookie-lava-bomb",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   50.6,
+   50.7
+  ]
+ },
+ "tile:nutella-cookie-tin": {
+  "src": "/demo-media/tiles/nutella-cookie-tin",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   49.9,
+   43.7
+  ]
+ },
+ "tile:nutella-rocher-brownie-tub": {
+  "src": "/demo-media/tiles/nutella-rocher-brownie-tub",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   49.5,
+   40.3
+  ]
+ },
+ "tile:nutella-strawberry-brownie": {
+  "src": "/demo-media/tiles/nutella-strawberry-brownie",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   49.3,
+   41.6
+  ]
+ },
+ "tile:nutella-strawberry-cheesecake": {
+  "src": "/demo-media/tiles/nutella-strawberry-cheesecake",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   45.7,
+   60
+  ]
+ },
+ "tile:oreo-crunch-brownie-tub": {
+  "src": "/demo-media/tiles/oreo-crunch-brownie-tub",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   50.1,
+   45.8
+  ]
+ },
+ "tile:strawberry-triple-chocolate-brownie": {
+  "src": "/demo-media/tiles/strawberry-triple-chocolate-brownie",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   50.1,
+   49.4
+  ]
+ },
+ "own:hero-cookie": {
+  "src": "/assets/products/hero-cookie",
+  "widths": [
+   480,
+   960,
+   1400
+  ],
+  "width": 1556,
+  "height": 1197
+ },
+ "own:tile-lava-cookie": {
+  "src": "/assets/products/tile-lava-cookie",
+  "widths": [
+   360,
+   720,
+   1000
+  ],
+  "width": 1000,
+  "height": 860,
+  "foot": [
+   49.6,
+   44
+  ]
  }
 }
