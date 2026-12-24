@@ -30,7 +30,7 @@ Guides: [pitch](PITCH-GUIDE.md), [client checklist](CLIENT-CHECKLIST.md), [asset
 
 ## 3. What works
 
-- **Home:** four-dessert hero (thumbnails, arrows, keyboard, swipe) with a cookie that spins under the mouse or a slow finger drag, favourites, a cookie that opens as you scroll, menu categories, café photographs with an optional 3D walk, gift box that opens, Google rating, visit section with map, footer.
+- **Home:** four-dessert hero (thumbnails, arrows, keyboard, swipe) with a cookie that turns to follow the cursor or a slow finger drag, favourites, a cookie that opens as you scroll, menu categories, café photographs with an optional 3D walk, gift box that opens, Google rating, visit section with map, footer.
 - **Menu:** 19 items, filters, search, details, quantities, empty state. Filters and items have their own links.
 - **Your Sugar Box:** saved on the device, notes, indicative subtotal, WhatsApp preview, Swiggy and Zomato links.
 - **Gifting:** four short steps that end in a WhatsApp message.
@@ -106,8 +106,8 @@ The production build leaves out the two unconfirmed typefaces and uses Georgia i
 ## 9. Test results, version 3, 23 December 2026
 
 - **Builds:** the demo and production builds both finish without errors. TypeScript and lint are clean.
-- **Logic tests:** 10 of 10 pass (`npm test`).
-- **Browser tests:** 23 of 23 pass on the built demo (`node scripts/browser-check.mjs http://localhost:4183`). New in version 3: cookie spin and recovery, finger drag, rapid switching, product alignment, the café link, scroll freezes, and the three removed sections.
+- **Logic tests:** 9 of 9 pass (`npm test`).
+- **Browser tests:** 23 of 23 pass on the built demo (`node scripts/browser-check.mjs http://localhost:4183`). New in version 3: the cookie following the cursor, finger drag, rapid switching, product alignment, the café link, scroll freezes, and the three removed sections.
 - **Cookie model:** `node research/tools/check_mesh.mjs` finds no open edges and no tunnels. The version 2 model fails it with one tunnel.
 - **Screen sizes:** 360 × 800, 390 × 844, 430 × 932, 768 × 1024, 1024 × 768, 1366 × 768, 1440 × 900, 1920 × 1080 and 2560 × 1440.
 - **Not tested:** real phones, Safari, Firefox and screen readers. No WhatsApp message was sent.

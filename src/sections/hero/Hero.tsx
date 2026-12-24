@@ -42,7 +42,7 @@ export function Hero() {
   const timeline = useRef<gsap.core.Timeline>(null)
   const swipe = useRef<{ x: number; y: number; t: number; cookie: boolean; turned: boolean } | null>(null)
   // plain numbers that GSAP writes and the 3D scene reads when it draws
-  const stage = useRef<StageMotion>({ wake: () => {}, presence: slides.map((_, i) => (i ? 0 : 1)), cookie: { x: 0, turn: 0, scale: 1, on: slides[0].slug === COOKIE }, held: false, touch: false, drag: 0 })
+  const stage = useRef<StageMotion>({ wake: () => {}, presence: slides.map((_, i) => (i ? 0 : 1)), cookie: { x: 0, turn: 0, scale: 1, on: slides[0].slug === COOKIE }, touch: false, drag: 0 })
 
   // the poster is complete on its own; 3D arrives once the page is idle
   useEffect(() => whenQuiet(() => {
@@ -59,7 +59,7 @@ export function Hero() {
   const run = useCallback(function play_(to: number, dir: number) {
     const el = root.current!, from = at.current, D = motion.product, S = stage.current, q = gsap.utils.selector(root)
     const [back, word, product, sprites, info] = parts.map((k) => q<HTMLElement>(`[data-${k}]`))
-    timeline.current?.kill(); at.current = to; play('swap'); S.held = S.touch = false
+    timeline.current?.kill(); at.current = to; play('swap'); S.touch = false
     if (prefersReducedMotion()) {
       slides.forEach((_, i) => { const on = i === to; gsap.set([back[i], word[i], sprites[i], info[i]], { autoAlpha: on ? 1 : 0 }); product[i].toggleAttribute('data-on', on) })
       return
@@ -106,7 +106,6 @@ export function Hero() {
   }, [run])
 
   const cookieHere = () => slides[at.current].slug === COOKIE && goal.current === at.current && live
-  const hold = (e: PointerEvent, on: boolean) => { const S = stage.current; if (e.pointerType !== 'mouse' || S.held === (on && cookieHere())) return; S.held = on && cookieHere(); S.wake() }
   const down = (e: PointerEvent) => { swipe.current = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY, t: e.timeStamp, cookie: e.target instanceof Element && !!e.target.closest('.hero-grab') && cookieHere(), turned: false } }
   // a finger that rests on the cookie and drags turns it; a quick flick still changes the dessert
   const move = (e: PointerEvent) => {
@@ -133,7 +132,7 @@ export function Hero() {
         {slides.map((s, i) => { const picture = pictureFor(s); return (
           <div key={s.slug} className="hero-product" data-product data-on={i ? undefined : ''} data-model={s.slug === COOKIE || undefined} aria-hidden={i !== index} style={{ '--s': s.scale, '--lift': s.lift } as CSSProperties}>
             <div className="body" style={{ top: s.drop && `${s.drop}%` }}><div className="ground" />{picture && <Pic picture={picture} sizes="(max-width: 767px) 82vw, 42vw" eager={i === 0} className={`relative ${s.slug === COOKIE && live ? 'opacity-0 transition-opacity delay-150 duration-300' : ''}`} />}</div>
-            {s.slug === COOKIE && live && <div className="hero-grab" style={{ top: `${50 + (s.drop ?? 0) / 2}%` }} onPointerEnter={(e) => hold(e, true)} onPointerMove={(e) => hold(e, true)} onPointerLeave={(e) => hold(e, false)} />}
+            {s.slug === COOKIE && live && <div className="hero-grab" style={{ top: `${50 + (s.drop ?? 0) / 2}%` }} />}
           </div>
         ) })}
       </div>

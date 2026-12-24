@@ -8,13 +8,12 @@ import { Studio } from '@/components/three/Studio'
 import { heroSlides, type HeroSlide, type Ingredient } from '@/data/hero'
 import { isCovered } from '@/utils/env'
 import { whenQuiet } from '@/utils/quiet'
-import { spinStep, type Spin } from '@/utils/spin'
 
 export interface StageMotion {
   /** asks for a new frame */ wake: () => void
   /** 0 = scattered, 1 = settled, per slide */ presence: number[]
-  /** where the switch has put the cookie. x is in stage widths; turn is on top of its own spin */ cookie: { x: number; turn: number; scale: number; on: boolean }
-  /** the visitor's hand: hovering, or a finger that has turned it by `drag` radians since the last frame */ held: boolean; touch: boolean; drag: number
+  /** where the switch has put the cookie. x is in stage widths; turn is on top of following the cursor */ cookie: { x: number; turn: number; scale: number; on: boolean }
+  /** a finger that has turned it by `drag` radians since the last frame */ touch: boolean; drag: number
 }
 interface Props { stage: StageMotion; active: number; running: boolean; onReady: () => void }
 
@@ -98,9 +97,13 @@ function Floating({ g, side, slide, stage, warm }: { g: Ingredient; side: number
 }
 
 const REST = -0.5, TILT = 0.53
+/** How far the cookie looks towards the cursor at the edge of the screen (radians), and how quickly it gets there */
+const LOOK = { side: 0.95, up: 0.24, roll: 0.1, speed: 10 }
+
+const pointerRoll = (x: number) => MathUtils.clamp(x / LOOK.side, -1, 1) * LOOK.roll
 
 function Cookie({ scale, lift, stage, warm }: { scale: number; lift: number } & Part) {
-  const ref = useRef<Group>(null), turn = useRef<Group>(null), spin = useRef<Spin>({ angle: REST, speed: 0, target: null }), lean = useRef(0)
+  const ref = useRef<Group>(null), turn = useRef<Group>(null), look = useRef({ x: 0, y: 0 })
   const { viewport: v, size, gl, invalidate } = useThree()
   const [box, setBox] = useState<{ x: number; y: number; w: number }>()
   // line the model up with the poster it replaces
@@ -112,18 +115,16 @@ function Cookie({ scale, lift, stage, warm }: { scale: number; lift: number } & 
     invalidate()
   }, [gl, size, v.width, v.height, lift, invalidate])
   useFrame((_, dt) => {
-    const o = ref.current, q = turn.current, p = stage.cookie, s = spin.current; if (!o || !q || !box) return
+    const o = ref.current, q = turn.current, p = stage.cookie, l = look.current; if (!o || !q || !box) return
     o.visible = p.on || warm.current < 3
-    if (!o.visible) { s.angle = REST; s.speed = 0; s.target = null; return }
-    const t = step(dt)
-    if (stage.touch) { s.angle += stage.drag; s.speed = MathUtils.lerp(s.speed, stage.drag / t, 0.35); s.target = null; stage.drag = 0 } // the finger is in charge
-    else if (spinStep(s, stage.held, REST, t)) invalidate()
-    // a small lean towards the visitor says "yes, this moves" at once
-    const to = stage.held || stage.touch ? 1 : 0; lean.current = MathUtils.lerp(lean.current, to, 1 - Math.exp(-t * 9))
-    if (Math.abs(to - lean.current) > 0.003) invalidate()
-    o.position.set(box.x + p.x * box.w, box.y, 0); o.scale.setScalar(p.scale * (1 + 0.02 * lean.current))
-    o.rotation.x = TILT + 0.07 * lean.current; q.rotation.y = s.angle + p.turn
-    gl.domElement.dataset.angle = (s.angle - REST).toFixed(3)
+    if (!o.visible) return
+    const k = 1 - Math.exp(-step(dt) * LOOK.speed), x = pointer.x * LOOK.side, y = pointer.y * LOOK.up
+    if (stage.touch) { l.x += stage.drag; stage.drag = 0 } else l.x = MathUtils.lerp(l.x, x, k)
+    l.y = MathUtils.lerp(l.y, y, k)
+    if (!stage.touch && Math.abs(x - l.x) + Math.abs(y - l.y) > 0.002) invalidate()
+    o.position.set(box.x + p.x * box.w, box.y, 0); o.scale.setScalar(p.scale)
+    o.rotation.set(TILT + l.y, 0, -pointerRoll(l.x)); q.rotation.y = REST + l.x + p.turn
+    gl.domElement.dataset.angle = l.x.toFixed(3)
   })
   return box && <group ref={ref} rotation={[TILT, 0, 0]} position={[box.x, box.y, 0]}><group ref={turn} rotation={[0, REST, 0]}><Model name="cookie" size={box.w * scale * COOKIE_FILL} /></group></group>
 }

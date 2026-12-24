@@ -48,13 +48,11 @@ const jobs = [
     const end = await shown(), at = await p.locator('.hero-picker button').evaluateAll((l) => l.findIndex((e) => e.getAttribute('aria-current') === 'true' || e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true')); assert.deepEqual(end, Array(4).fill(String(at)), 'the last choice wins everywhere')
     const y = await p.evaluate(() => scrollY); await p.mouse.move(600, 400); await p.mouse.wheel(0, 500); await p.waitForFunction((y) => scrollY > y + 300, y)
   }],
-  ['hero: the cookie spins under the pointer and settles', {}, async (p) => {
+  ['hero: the cookie follows the cursor and never spins', {}, async (p) => {
     await p.goto(base + '/'); await p.waitForSelector('.hero[data-live=true]'); await p.waitForTimeout(1500)
-    const angle = () => p.evaluate(() => Number(document.querySelector('.hero [data-angle]')?.dataset.angle ?? 0)), r = await p.locator('.hero-grab').boundingBox(), turn = Math.PI * 2
-    await p.mouse.move(60, 300); await p.waitForTimeout(400); assert.equal(await angle(), 0, 'still while the pointer is elsewhere in the hero')
-    await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.waitForTimeout(500); const a = await angle(), t = Date.now(); assert.ok(a > 0.1); await p.waitForTimeout(3500); const b = await angle(), speed = (b - a) / ((Date.now() - t) / 1000); assert.ok(speed > turn / 6.6 && speed < turn / 4.6, `a turn every ${(turn / speed).toFixed(1)}s`)
-    await p.mouse.move(60, 300); const left = await angle(), path = []; for (let i = 0; i < 30; i++) { path.push(await angle()); await p.waitForTimeout(100) }
-    const stop = path.at(-1), off = Math.abs(stop - turn * Math.round(stop / turn)); assert.ok(off < 0.01, `rests ${off} away`); assert.ok(Math.abs(stop - left) < turn * 0.75 || stop === 0, 'does not unwind'); await p.waitForTimeout(300); assert.equal(await angle(), stop)
+    const angle = () => p.evaluate(() => Number(document.querySelector('.hero [data-angle]')?.dataset.angle ?? 0)), go = async (x) => { await p.mouse.move(x, 330); await p.waitForTimeout(700); return angle() }
+    const left = await go(60), right = await go(1300); assert.ok(left < -0.7 && right > 0.7, `${left} to ${right}`)
+    const middle = await go(683); assert.ok(Math.abs(middle) < 0.03, `faces forward: ${middle}`); await p.waitForTimeout(1200); assert.ok(Math.abs(await angle() - middle) < 0.005, 'rests while the cursor rests on it')
   }],
   ['favourites: rows line up and nothing shifts', { viewport: { width: 1440, height: 900 } }, async (p) => {
     await p.goto(base + '/'); await p.locator('.collection').scrollIntoViewIfNeeded(); await p.waitForTimeout(1500)

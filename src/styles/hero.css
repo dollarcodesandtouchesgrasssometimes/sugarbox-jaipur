@@ -11,7 +11,7 @@
   .hero-product:not([data-on]) { transform: translateX(115vw); pointer-events: none; }
   .hero-product[data-model] .body { width: 100%; }
   /* the cookie's own outline, not the whole hero */
-  .hero-grab { position: absolute; left: 1%; right: 1%; top: 50%; aspect-ratio: 1.6; translate: 0 -50%; border-radius: 50%; touch-action: pan-y; cursor: grab; }
+  .hero-grab { position: absolute; left: 1%; right: 1%; top: 50%; aspect-ratio: 1.6; translate: 0 -50%; border-radius: 50%; touch-action: pan-y; }
   .hero-product > .body { position: relative; width: calc(var(--s) * 100%); }
   .hero-product img { width: 100%; display: block; }
   .hero-product .ground { position: absolute; left: 4%; right: 4%; bottom: -9%; height: 30%; background: radial-gradient(closest-side, rgb(14 1 3 / 0.6), rgb(14 1 3 / 0.26) 50%, rgb(14 1 3 / 0.07) 78%, transparent); }
